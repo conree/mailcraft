@@ -233,12 +233,17 @@ pub fn show_message(app: &mut MailApp, ui: &mut Ui, m: &Arc<Message>, place: Pla
     // An Encrypted message is read as what it opens to, held in memory only (#30 part 6).
     let opened = if place == Place::Quote { None } else { encrypted::view(app, &ctx, m.id) };
     let m = opened.as_ref().unwrap_or(m);
-    remote::tick(app, &ctx);
+    // A page being printed (File › Print) has the pictures the window already holds and asks for
+    // none: nothing is downloaded for printing, and the window's own downloads stay the window's.
+    let printing = crate::print::is_page(place);
+    if !printing {
+        remote::tick(app, &ctx);
+    }
     select::begin(app, ui, m, place, true);
     let doc = view::doc_shown(&ctx, m, place, remote::available(app), view::env_of(app, ui, place));
     let access = if doc.remote.is_empty() { Access::Blocked } else { remote::access(app, m) };
     // Asked for: what has not come yet is sent for, while the message is on screen.
-    let progress = if access == Access::Allowed { remote::want(app, &ctx, m, &doc) } else { remote::Progress::default() };
+    let progress = if access == Access::Allowed && !printing { remote::want(app, &ctx, m, &doc) } else { remote::Progress::default() };
     // A draft in the reading pane is not received mail: say so, and offer to go on writing it (#651).
     if place == Place::Pane && m.draft {
         draft_bar(app, ui, m);

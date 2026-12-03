@@ -1078,6 +1078,11 @@ pub fn paint(p: &Painter, r: Rect, name: &str, c: Color32, accent: Color32) {
             pen.rounded(&[(5.5, 13.5), (2.5, 13.5), (2.5, 6.5), (17.5, 6.5), (17.5, 13.5), (14.5, 13.5)], false, 1.0, c);
             pen.rect(5.5, 10.5, 14.5, 17.5, c);
         }
+        // Print margins: a sheet, and the printed area inside it.
+        "margins" => {
+            pen.rect(4.0, 2.5, 16.0, 17.5, c);
+            pen.rect(6.5, 5.0, 13.5, 15.0, a);
+        }
         // Light and dark: a disc half filled.
         "theme" => {
             pen.circle(10.0, 10.0, 7.0, c);
@@ -1480,6 +1485,7 @@ pub const NAMES: &[&str] = &[
     "report",
     "reportProblem",
     "print",
+    "margins",
     "theme",
     "phone",
     "web",

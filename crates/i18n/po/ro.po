@@ -1588,6 +1588,11 @@ msgid "All of them"
 msgstr "Toate"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "All pages"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "All the conditions must hold"
@@ -4059,6 +4064,11 @@ msgid "Collapse the Ribbon"
 msgstr "Restrângere panglică"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Color printing"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "Colour"
@@ -4283,6 +4293,11 @@ msgstr "Copiat. Lipiți-l într-un e-mail sau într-un mesaj pentru administrato
 #, fuzzy
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MailCraft, once for everybody. Nothing is sent: paste it into mail or chat yourself."
 msgstr "Copiază un mesaj scurt cu adresa paginii Microsoft unde un administrator al organizației aprobă MailCraft, o dată pentru toți. Nu se trimite nimic: lipiți-l chiar dvs. într-un e-mail sau chat."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Copies:"
+msgstr ""
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4689,6 +4704,11 @@ msgstr "Cutia poștală curentă"
 #, fuzzy
 msgid "Current View"
 msgstr "Vizualizarea curentă"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Current page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -10067,6 +10087,11 @@ msgstr "mar."
 msgid "March"
 msgstr "martie"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Margins"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
 #, fuzzy
@@ -10233,7 +10258,7 @@ msgid "Merged PRs"
 msgstr "PR-uri îmbinate"
 
 #. android, interface, name, ribbon, ribbon location
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Message"
 msgstr "Mesaj"
@@ -11408,6 +11433,11 @@ msgid "Next message"
 msgstr "Mesajul următor"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Next page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Next week"
@@ -11743,6 +11773,11 @@ msgstr "Niciun mesaj."
 msgid "No new version is ready to install."
 msgstr "Nicio versiune nouă nu este gata de instalare."
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No page is chosen."
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
 #, fuzzy
@@ -11760,6 +11795,11 @@ msgstr "Pentru acest atașament nu există un ajutor de previzualizare."
 #, fuzzy
 msgid "No preview is available for this attachment."
 msgstr "Nu este disponibilă o previzualizare pentru acest atașament."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No printer was found."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Hosted.kt
@@ -12416,6 +12456,11 @@ msgid "Nothing was done: what you were asked about has changed since. Ask again.
 msgstr "Nu s-a făcut nimic: ceea ce vi s-a cerut s-a schimbat între timp. Încercați din nou."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Nothing was printed: {why}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Nothing was replaced: another mailbox opened in this window since you were asked. Ask again."
@@ -12818,6 +12863,11 @@ msgid "Only the beginning of this message is here. The rest downloads with the n
 msgstr "Aici este doar începutul acestui mesaj. Restul se descarcă la următoarea Trimitere/primire."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Only the first {count} pages of the message are printed."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
 msgid "Only the first {n} are shown: type more of the name to find somebody else."
@@ -12946,6 +12996,11 @@ msgstr "Deschidere ciornă"
 #, fuzzy
 msgid "Open Draft Attachment"
 msgstr "Deschide atașamentul ciornei"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Open File › Print first."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -13482,16 +13537,46 @@ msgid "Page opened."
 msgstr "Pagină deschisă."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page orientation"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page size"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page {n} of {count}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Page {page} of {pages}"
 msgstr "Pagina {page} din {pages}"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages are numbers from 1 to {count}, such as 1-3, 5."
+msgstr ""
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "Paginile de acest tip se deschid în browser, unde rulează scripturile din ele. Deschideți-o doar dacă știți cine a trimis-o și o așteptați."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages:"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13952,6 +14037,11 @@ msgid "Previous message"
 msgstr "Mesajul anterior"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Previous page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
 msgid "Primary"
@@ -13968,6 +14058,51 @@ msgstr "Doar e-mailul principal"
 #, fuzzy
 msgid "Primary, Social, Promotions, Updates and Forums, as Gmail sorts your Inbox. Your mail stays in the Inbox."
 msgstr "Principale, Rețele sociale, Promoții, Actualizări și Forumuri, așa cum sortează Gmail dosarul Mesaje primite. E-mailurile rămân în Mesaje primite."
+
+#. command label, interface, ribbon location
+#: crates/engine/src/cmd/file.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs
+msgid "Print"
+msgstr ""
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Print Using the System Dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print range"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print sides"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+msgid "Print the message being read"
+msgstr ""
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs
+msgid "Print to PDF"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print using the system dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printing isn't available here."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -15582,7 +15717,7 @@ msgid "Saved to Drafts"
 msgstr "Salvat în Ciorne"
 
 #. interface
-#: crates/ui-egui/src/files.rs
+#: crates/ui-egui/src/files.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "Saved {name}"
 msgstr "S-a salvat {name}"
@@ -15926,7 +16061,7 @@ msgid "Select a meeting first"
 msgstr "Selectați întâi o întâlnire"
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Select a message first"
 msgstr "Selectați întâi un mesaj"
@@ -15936,6 +16071,11 @@ msgstr "Selectați întâi un mesaj"
 #, fuzzy
 msgid "Select a message to read it."
 msgstr "Selectați un mesaj pentru a-l citi."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Select a message, then choose Print."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
@@ -16460,6 +16600,16 @@ msgstr "Trimis către"
 #, fuzzy
 msgid "Sent to the MailCraft team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
 msgstr "Trimis confidențial echipei MailCraft. Dacă e o problemă reală, îl putem face public pe GitHub, cu ce ați scris și diagnosticul, ca s-o putem urmări. Nu includeți nimic privat."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to the printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to {printer}"
+msgstr ""
 
 #. what a command says
 #: crates/model/src/sync/progress.rs
@@ -19476,6 +19626,11 @@ msgstr "Mesajul pentru administratorul dvs. nu a putut fi creat."
 msgid "The message has no such attachment"
 msgstr "Mesajul nu are un astfel de atașament"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The message has nothing to print."
+msgstr ""
+
 #. what a command says
 #: crates/mobile/src/fetch.rs
 #, fuzzy
@@ -19495,7 +19650,7 @@ msgid "The message is too large to download on the phone."
 msgstr "Mesajul este prea mare pentru a fi descărcat pe telefon."
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "The message isn't there any more"
 msgstr "Mesajul nu mai există"
@@ -19715,6 +19870,11 @@ msgstr "Locul în care sunt păstrate cheile dvs. (GnuPG, certificatele sistemul
 #, fuzzy
 msgid "The port; leave it empty for the usual one"
 msgstr "Portul; lăsați gol pentru cel obișnuit"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The print service stopped answering."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
@@ -21470,6 +21630,11 @@ msgstr "Acest mesaj este criptat într-un mod pe care MailCraft nu îl poate des
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Acest mesaj este în E-mail nedorit: ștergeți-l în loc să vă dezabonați."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "This message is longer than {count} pages: only the first {count} are printed."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs

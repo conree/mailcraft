@@ -750,6 +750,11 @@ const NEVER: &[&str] = &[
     "mail.openAttachment",
     "ui.openDraftAttachment",
     "ui.previewAttachment",
+    // A message printed (`file.print`, File › Print): only the owner's own click.
+    "file.print",
+    "ui.printNow",
+    "ui.printToPdf",
+    "ui.printSystemDialog",
     // Installing a new version, or going back to the one before: only the owner's click.
     "ui.restartToUpdate",
     "ui.goBackVersion",

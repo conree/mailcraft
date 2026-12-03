@@ -1558,6 +1558,11 @@ msgid "All of them"
 msgstr "Allemaal"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "All pages"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "All the conditions must hold"
@@ -3931,6 +3936,11 @@ msgid "Collapse the Ribbon"
 msgstr "Het lint samenvouwen"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Color printing"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "Colour"
@@ -4145,6 +4155,11 @@ msgstr "Gekopieerd. Plak het in een e-mail of chat voor uw beheerder."
 #, fuzzy
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MailCraft, once for everybody. Nothing is sent: paste it into mail or chat yourself."
 msgstr "Kopieert een kort bericht met het adres van de pagina van Microsoft waarop een beheerder van uw organisatie MailCraft goedkeurt, eenmalig voor iedereen. Er wordt niets verzonden: plak het zelf in e-mail of chat."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Copies:"
+msgstr ""
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4537,6 +4552,11 @@ msgstr "Huidig postvak"
 #: crates/engine/src/cmd/view.rs crates/engine/src/cmd/view/display.rs crates/ui-egui/src/ribbon.rs
 msgid "Current View"
 msgstr "Huidige weergave"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Current page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -9714,6 +9734,11 @@ msgstr "mrt"
 msgid "March"
 msgstr "maart"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Margins"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
 #, fuzzy
@@ -9870,7 +9895,7 @@ msgid "Merged PRs"
 msgstr "Samengevoegde PR's"
 
 #. android, interface, name, ribbon, ribbon location
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 msgid "Message"
 msgstr "Bericht"
 
@@ -10992,6 +11017,11 @@ msgid "Next message"
 msgstr "Volgend bericht"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Next page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Next week"
@@ -11325,6 +11355,11 @@ msgstr "Geen berichten."
 msgid "No new version is ready to install."
 msgstr "Er staat geen nieuwe versie klaar om te installeren."
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No page is chosen."
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
 #, fuzzy
@@ -11342,6 +11377,11 @@ msgstr "Er is geen voorbeeldhulpprogramma beschikbaar voor deze bijlage."
 #, fuzzy
 msgid "No preview is available for this attachment."
 msgstr "Er is geen voorbeeld beschikbaar voor deze bijlage."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No printer was found."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Hosted.kt
@@ -11995,6 +12035,11 @@ msgid "Nothing was done: what you were asked about has changed since. Ask again.
 msgstr "Er is niets gedaan: waar u naar gevraagd werd, is sindsdien veranderd. Probeer het opnieuw."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Nothing was printed: {why}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Nothing was replaced: another mailbox opened in this window since you were asked. Ask again."
@@ -12393,6 +12438,11 @@ msgid "Only the beginning of this message is here. The rest downloads with the n
 msgstr "Alleen het begin van dit bericht is hier. De rest wordt gedownload bij de volgende Verzenden/ontvangen."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Only the first {count} pages of the message are printed."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
 msgid "Only the first {n} are shown: type more of the name to find somebody else."
@@ -12514,6 +12564,11 @@ msgstr "Concept openen"
 #, fuzzy
 msgid "Open Draft Attachment"
 msgstr "Bijlage van concept openen"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Open File › Print first."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -13039,16 +13094,46 @@ msgid "Page opened."
 msgstr "Pagina geopend."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page orientation"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page size"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page {n} of {count}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Page {page} of {pages}"
 msgstr "Pagina {page} van {pages}"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages are numbers from 1 to {count}, such as 1-3, 5."
+msgstr ""
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "Pagina's zoals deze openen in de browser, waarin scripts worden uitgevoerd. Open die alleen als u weet wie die heeft verzonden en u die verwacht."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages:"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13495,6 +13580,11 @@ msgid "Previous message"
 msgstr "Vorig bericht"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Previous page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
 msgid "Primary"
@@ -13511,6 +13601,51 @@ msgstr "Alleen primaire e-mail"
 #, fuzzy
 msgid "Primary, Social, Promotions, Updates and Forums, as Gmail sorts your Inbox. Your mail stays in the Inbox."
 msgstr "Primair, Social, Promoties, Updates en Forums, zoals Gmail uw Postvak IN sorteert. Uw e-mail blijft in het Postvak IN."
+
+#. command label, interface, ribbon location
+#: crates/engine/src/cmd/file.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs
+msgid "Print"
+msgstr ""
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Print Using the System Dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print range"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print sides"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+msgid "Print the message being read"
+msgstr ""
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs
+msgid "Print to PDF"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print using the system dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printing isn't available here."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -15048,7 +15183,7 @@ msgid "Saved to Drafts"
 msgstr "Opgeslagen in Concepten"
 
 #. interface
-#: crates/ui-egui/src/files.rs
+#: crates/ui-egui/src/files.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "Saved {name}"
 msgstr "{name} opgeslagen"
@@ -15375,7 +15510,7 @@ msgid "Select a meeting first"
 msgstr "Selecteer eerst een vergadering"
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Select a message first"
 msgstr "Selecteer eerst een bericht"
@@ -15385,6 +15520,11 @@ msgstr "Selecteer eerst een bericht"
 #, fuzzy
 msgid "Select a message to read it."
 msgstr "Selecteer een bericht om het te lezen."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Select a message, then choose Print."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
@@ -15894,6 +16034,16 @@ msgstr "Verzonden aan"
 #, fuzzy
 msgid "Sent to the MailCraft team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
 msgstr "Privé naar het MailCraft-team verzonden. Als het een echt probleem is, maken we het mogelijk openbaar op GitHub, met wat u schreef en de diagnostische gegevens, zodat we het kunnen volgen. Laat alles weg wat privé is."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to the printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to {printer}"
+msgstr ""
 
 #. what a command says
 #: crates/model/src/sync/progress.rs
@@ -18853,6 +19003,11 @@ msgstr "Het bericht voor uw beheerder kon niet worden gemaakt."
 msgid "The message has no such attachment"
 msgstr "Het bericht heeft niet zo'n bijlage"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The message has nothing to print."
+msgstr ""
+
 #. what a command says
 #: crates/mobile/src/fetch.rs
 #, fuzzy
@@ -18872,7 +19027,7 @@ msgid "The message is too large to download on the phone."
 msgstr "Het bericht is te groot om op de telefoon te downloaden."
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "The message isn't there any more"
 msgstr "Het bericht is er niet meer"
@@ -19092,6 +19247,11 @@ msgstr "De plaats waar uw sleutels worden bewaard (GnuPG, de certificaten van he
 #, fuzzy
 msgid "The port; leave it empty for the usual one"
 msgstr "De poort; laat deze leeg voor de gebruikelijke"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The print service stopped answering."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
@@ -20825,6 +20985,11 @@ msgstr "Dit bericht is versleuteld op een manier die MailCraft nog niet kan open
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Dit bericht staat in Ongewenste e-mail: verwijder het in plaats van u af te melden."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "This message is longer than {count} pages: only the first {count} are printed."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs

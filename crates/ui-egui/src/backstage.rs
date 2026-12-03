@@ -14,6 +14,7 @@ use crate::{MailApp, icons};
 pub const PAGES: &[(&str, &str, &str)] = &[
     ("info", "Info", "info"),
     ("open", "Open & Export", "import"),
+    ("print", "Print", "print"),
     ("options", "Options", "options"),
     ("signatures", "Signatures", "signature"),
     ("about", "About", "help"),
@@ -76,6 +77,11 @@ pub fn show(app: &mut MailApp, ui: &mut Ui) {
         .frame(egui::Frame::NONE.fill(t.surface).inner_margin(egui::Margin { left: 36, right: 36, top: 24, bottom: 24 }))
         .show(ui, |ui| {
             ui.add_space(top);
+            // File › Print fills the page: its settings and the page as it will print.
+            if app.ui.backstage_page == "print" {
+                crate::print::page(app, ui, &t);
+                return;
+            }
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 // Never more than is on screen: egui would lay the page out wider and cut it off.
                 ui.set_max_width(ui.available_width().min(760.0));

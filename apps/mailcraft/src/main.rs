@@ -97,6 +97,8 @@ mod opened_files;
 mod opened_flow;
 mod own_keys;
 mod picture_cache;
+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))]
+mod printing;
 mod quit;
 #[cfg(target_os = "macos")]
 mod quit_macos;
@@ -1479,6 +1481,14 @@ fn services(
         // folder and opened with the system's program for its kind (#126).
         open_file: opened_files()
             .map(|opened| Box::new(move |name: &str, bytes: &[u8]| opened.open(name, bytes)) as Box<dyn Fn(&str, &[u8]) -> Result<(), String>>),
+        // File › Print: the system's printers and its print service (CUPS), and the desktop
+        // portal's print dialog for "Print using the system dialog".
+        #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))]
+        printers: Some(Box::new(printing::printers)),
+        #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))]
+        print_job: Some(Box::new(printing::print_job)),
+        #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))]
+        print: Some(Box::new(printing::service)),
         attachment_preview,
         secrets: secrets::store(),
         // File › Options › Security (#30 R13): the owner's own certificates and keys listed,

@@ -1593,6 +1593,11 @@ msgid "All of them"
 msgstr "Tümü"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "All pages"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "All the conditions must hold"
@@ -4061,6 +4066,11 @@ msgid "Collapse the Ribbon"
 msgstr "Şeridi Daralt"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Color printing"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "Colour"
@@ -4285,6 +4295,11 @@ msgstr "Kopyalandı. Yöneticiniz için e-postaya veya sohbete yapıştırın."
 #, fuzzy
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MailCraft, once for everybody. Nothing is sent: paste it into mail or chat yourself."
 msgstr "Kuruluşunuzun bir yöneticisinin MailCraft'ı herkes için bir kez onaylayacağı Microsoft sayfasının adresini içeren kısa bir iletiyi kopyalar. Hiçbir şey gönderilmez: İletiyi kendiniz e-postaya veya sohbete yapıştırın."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Copies:"
+msgstr ""
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4691,6 +4706,11 @@ msgstr "Geçerli Posta Kutusu"
 #, fuzzy
 msgid "Current View"
 msgstr "Geçerli Görünüm"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Current page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -10054,6 +10074,11 @@ msgstr "Mar"
 msgid "March"
 msgstr "Mart"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Margins"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
 #, fuzzy
@@ -10219,7 +10244,7 @@ msgid "Merged PRs"
 msgstr "Birleştirilen PR'ler"
 
 #. android, interface, name, ribbon, ribbon location
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Message"
 msgstr "İleti"
@@ -10961,7 +10986,7 @@ msgid "NBSP"
 msgstr "NBSP"
 
 #. interface, name
-#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs
+#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "Name"
 msgstr "Ad"
@@ -11393,6 +11418,11 @@ msgid "Next message"
 msgstr "Sonraki ileti"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Next page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Next week"
@@ -11728,6 +11758,11 @@ msgstr "İleti yok."
 msgid "No new version is ready to install."
 msgstr "Yüklemeye hazır yeni bir sürüm yok."
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No page is chosen."
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
 #, fuzzy
@@ -11745,6 +11780,11 @@ msgstr "Bu ek için önizleme yardımcısı yok."
 #, fuzzy
 msgid "No preview is available for this attachment."
 msgstr "Bu ek için önizleme yok."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No printer was found."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Hosted.kt
@@ -12401,6 +12441,11 @@ msgid "Nothing was done: what you were asked about has changed since. Ask again.
 msgstr "Hiçbir şey yapılmadı: sorulan öğeler o zamandan beri değişti. Yeniden deneyin."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Nothing was printed: {why}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Nothing was replaced: another mailbox opened in this window since you were asked. Ask again."
@@ -12803,6 +12848,11 @@ msgid "Only the beginning of this message is here. The rest downloads with the n
 msgstr "Bu iletinin yalnızca başlangıcı burada. Geri kalanı sonraki Gönder/Al işleminde indirilir."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Only the first {count} pages of the message are printed."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
 msgid "Only the first {n} are shown: type more of the name to find somebody else."
@@ -12931,6 +12981,11 @@ msgstr "Taslağı Aç"
 #, fuzzy
 msgid "Open Draft Attachment"
 msgstr "Taslak Ekini Aç"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Open File › Print first."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -13467,16 +13522,46 @@ msgid "Page opened."
 msgstr "Sayfa açıldı."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page orientation"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page size"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page {n} of {count}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Page {page} of {pages}"
 msgstr "Sayfa {page} / {pages}"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages are numbers from 1 to {count}, such as 1-3, 5."
+msgstr ""
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "Bunun gibi sayfalar tarayıcıda açılır ve içlerindeki betikler çalışır. Yalnızca kimden geldiğini biliyor ve bekliyorsanız açın."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages:"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13937,6 +14022,11 @@ msgid "Previous message"
 msgstr "Önceki ileti"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Previous page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
 msgid "Primary"
@@ -13953,6 +14043,51 @@ msgstr "Yalnızca birincil e-postalar"
 #, fuzzy
 msgid "Primary, Social, Promotions, Updates and Forums, as Gmail sorts your Inbox. Your mail stays in the Inbox."
 msgstr "Gmail'in Gelen Kutusu'nuzu sıraladığı gibi Birincil, Sosyal, Tanıtımlar, Güncellemeler ve Forumlar. E-postalarınız Gelen Kutusu'nda kalır."
+
+#. command label, interface, ribbon location
+#: crates/engine/src/cmd/file.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs
+msgid "Print"
+msgstr ""
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Print Using the System Dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print range"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print sides"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+msgid "Print the message being read"
+msgstr ""
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs
+msgid "Print to PDF"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print using the system dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printing isn't available here."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -14668,8 +14803,8 @@ msgstr "Takvimden Kaldır"
 msgid "Remove from Dictionary"
 msgstr "Sözlükten Kaldır"
 
-#. interface
-#: crates/ui-egui/src/nav.rs crates/ui-egui/src/people_view.rs
+#. command label, interface
+#: crates/engine/src/cmd/view.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/people_view.rs
 #, fuzzy
 msgid "Remove from Favorites"
 msgstr "Favorilerden Kaldır"
@@ -15470,6 +15605,11 @@ msgstr "Gönderilen Öğeyi Şuraya Kaydet"
 msgid "Save Signature"
 msgstr "İmzayı Kaydet"
 
+#. command label, interface
+#: crates/engine/src/cmd/view.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/dialogs.rs
+msgid "Save as a favorite"
+msgstr ""
+
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
@@ -15561,7 +15701,7 @@ msgid "Saved to Drafts"
 msgstr "Taslaklara kaydedildi"
 
 #. interface
-#: crates/ui-egui/src/files.rs
+#: crates/ui-egui/src/files.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "Saved {name}"
 msgstr "{name} kaydedildi"
@@ -15903,7 +16043,7 @@ msgid "Select a meeting first"
 msgstr "Önce bir toplantı seçin"
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Select a message first"
 msgstr "Önce bir ileti seçin"
@@ -15913,6 +16053,11 @@ msgstr "Önce bir ileti seçin"
 #, fuzzy
 msgid "Select a message to read it."
 msgstr "Okumak için bir ileti seçin."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Select a message, then choose Print."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
@@ -16436,6 +16581,16 @@ msgstr "Şuna gönderildi"
 msgid "Sent to the MailCraft team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
 msgstr "MailCraft ekibine gizli olarak gönderilir. Gerçek bir sorunsa, takip edebilmemiz için yazdıklarınız ve tanılama bilgileriyle birlikte GitHub'da herkese açık hâle getirebiliriz. Gizli kalmasını istediğiniz bilgileri eklemeyin."
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to the printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to {printer}"
+msgstr ""
+
 #. what a command says
 #: crates/model/src/sync/progress.rs
 #, fuzzy
@@ -16495,6 +16650,11 @@ msgstr "Sunucu: {address}"
 #, fuzzy
 msgid "Set Sender Addresses"
 msgstr "Gönderen Adreslerini Ayarla"
+
+#. interface
+#: crates/ui-egui/src/advanced_search.rs
+msgid "Set a filter first"
+msgstr ""
 
 #. name
 #: crates/ui-egui/src/forms.rs
@@ -19442,6 +19602,11 @@ msgstr "Yöneticiniz için ileti oluşturulamadı."
 msgid "The message has no such attachment"
 msgstr "İletide böyle bir ek yok"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The message has nothing to print."
+msgstr ""
+
 #. what a command says
 #: crates/mobile/src/fetch.rs
 #, fuzzy
@@ -19461,7 +19626,7 @@ msgid "The message is too large to download on the phone."
 msgstr "İleti telefona indirilemeyecek kadar büyük."
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "The message isn't there any more"
 msgstr "İleti artık orada değil"
@@ -19681,6 +19846,11 @@ msgstr "Anahtarlarınızın saklandığı yere (GnuPG, sistemin sertifikaları v
 #, fuzzy
 msgid "The port; leave it empty for the usual one"
 msgstr "Bağlantı noktası; olağan değer için boş bırakın"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The print service stopped answering."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
@@ -21421,6 +21591,11 @@ msgstr "Bu ileti, MailCraft'ın henüz açamadığı bir biçimde şifrelenmiş.
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Bu ileti Gereksiz E-posta'da: Abonelikten çıkmak yerine silin."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "This message is longer than {count} pages: only the first {count} are printed."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -25165,6 +25340,11 @@ msgstr "bu iletiye {id} resmi eklenmemiş"
 msgid "no rule with id {id}"
 msgstr "{id} kimlikli kural yok"
 
+#. what a command says
+#: crates/engine/src/cmd/view.rs
+msgid "no saved search has that id"
+msgstr ""
+
 #. why a command can't run
 #: crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/shared.rs
 #, fuzzy
@@ -25804,6 +25984,11 @@ msgstr "bu ileti burada değil"
 #, fuzzy
 msgid "that message isn't waiting in the Outbox"
 msgstr "bu ileti Giden Kutusunda beklemiyor"
+
+#. what a command says
+#: crates/engine/src/cmd/view.rs
+msgid "that search is already in Favorites"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/selection.rs
@@ -26956,6 +27141,11 @@ msgstr "takvimleri"
 #, fuzzy
 msgid "their own calendars"
 msgstr "kendi takvimleri"
+
+#. what a command says
+#: crates/engine/src/cmd/view.rs
+msgid "there are already 50 saved searches"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/file.rs

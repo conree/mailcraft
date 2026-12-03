@@ -253,6 +253,7 @@ mod pick_item_tests;
 pub mod platform;
 #[cfg(test)]
 mod platform_tests;
+pub mod print;
 mod problem_log;
 pub mod reading;
 mod recent_attachments;
@@ -433,6 +434,17 @@ pub struct Services {
     /// programs and scripts and asked about macros. An error means nothing was opened. Absent in
     /// the browser (the file is downloaded instead) and the tests.
     pub open_file: Option<Box<dyn Fn(&str, &[u8]) -> Result<(), String>>>,
+    /// Desktop: the printers the system knows, and which of them is its default (File › Print).
+    /// An error or an empty list means none can be chosen.
+    pub printers: Option<Box<dyn Fn() -> Result<(Vec<String>, Option<String>), String>>>,
+    /// Desktop: hand a PDF to the system's print service for File › Print's Print button, only
+    /// on the owner's click. An error means nothing was sent.
+    pub print_job: Option<Box<dyn Fn(print::PrintJob) -> Result<(), String>>>,
+    /// Desktop: "Print using the system dialog". It shows the system's print dialog, and prints the pages
+    /// with what that dialog was told, only once the owner pressed its Print button; its answer
+    /// comes on the receiver, never in the frame that asked. Absent in the browser and the tests:
+    /// nothing is printed.
+    pub print: Option<Box<dyn Fn(print::Request) -> std::sync::mpsc::Receiver<print::Answer>>>,
     pub attachment_preview: Option<attachment_preview::Host>,
     /// Web: hand bytes to the browser as a download. An error means no download started.
     pub download: Option<Box<dyn Fn(&str, &[u8]) -> Result<(), String>>>,
@@ -1030,6 +1042,8 @@ pub struct UiState {
     /// Skip a word that contains a digit.
     #[serde(deserialize_with = "spelling::read_on")]
     pub spelling_ignore_numbers: bool,
+    /// File › Print's colour, sides, paper, orientation and margins.
+    pub print: print::Settings,
     /// File › Options › Mail, "Open new messages, replies and forwards in a new window" (#286):
     /// New Email, a reply or a forward the owner starts opens in a window of its own rather than
     /// in the reading pane. Off unless the owner turns it on; kept as `repliesInWindow`.
@@ -1180,6 +1194,7 @@ impl Default for UiState {
             custom_dictionary: Vec::new(),
             spelling_ignore_uppercase: true,
             spelling_ignore_numbers: true,
+            print: print::Settings::default(),
             replies_in_window: false,
             attachment_pictures: true,
             swipe_left: swipe::Action::None,
@@ -1323,6 +1338,14 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         r##"{"accent": "blue"|"teal"|"violet"|"graphite"|"custom"|"#rrggbb", "color"?: "#rrggbb"|[r, g, b]} — with "custom", "color" picks the colour of your own (without it, the one last picked is kept); "#rrggbb" as "accent" itself picks a custom colour straight away"##,
     ),
     ("ui.darkStyle", "Dark Theme Style", "File › Options", r#"{"value": "neutral"|"blue"}"#),
+    ("ui.printNow", "Print", "File › Print", r#"{} — File › Print's Print button: the pages chosen, to the printer chosen"#),
+    ("ui.printToPdf", "Print to PDF", "File › Print", r#"{"path"?: string} — the pages chosen on File › Print, saved as a PDF"#),
+    (
+        "ui.printSystemDialog",
+        "Print Using the System Dialog",
+        "File › Print",
+        r#"{} — the desktop's own print dialog for the message on File › Print"#,
+    ),
     (
         "ui.lightMessages",
         "Messages on a Light Background",
@@ -1818,6 +1841,10 @@ pub struct MailApp {
     pub(crate) spelling_rev: u64,
     pub services: Services,
     pub dialog: Option<dialogs::Dialog>,
+    /// "Print using the system dialog" under way: the dialog is open, or the pages are on their way.
+    pub(crate) printing: Option<print::Pending>,
+    /// File › Print: the message, its pages, the printer and pages chosen.
+    pub(crate) print_page: Option<print::PrintPage>,
     /// The contacts picked together in the People list with Ctrl (⌘ on a Mac) and a click, the
     /// selected one among them; empty when one contact alone is selected. The window's own: a
     /// command is given the ids (Merge Contacts…, #506).
@@ -2399,6 +2426,8 @@ impl MailApp {
             asking: Default::default(),
             styled: false,
             applied_theme: None,
+            printing: None,
+            print_page: None,
             motion: motion::Tracker::default(),
             applied_language: None,
             fonts_frames: 0,
@@ -3224,6 +3253,10 @@ impl MailApp {
             "ui.backstage" => {
                 let was_open = self.ui.backstage;
                 self.ui.backstage = b("value").unwrap_or(!self.ui.backstage);
+                // File › Print's pages are let go of with File (they are drawn again when it opens).
+                if !self.ui.backstage {
+                    self.print_page = None;
+                }
                 // As in Outlook, File opens on Info; a page is kept only while it stays open.
                 if self.ui.backstage && !was_open {
                     self.ui.backstage_page = "info".into();
@@ -3641,6 +3674,7 @@ impl MailApp {
                     .or_else(|| graph_switch::ui_command(self, id, p))
                     .or_else(|| updates::ui_command(self, id, p))
                     .or_else(|| attachment_open::ui_command(self, id, p))
+                    .or_else(|| print::ui_command(self, id, p))
                     .or_else(|| nav::ui_command(self, id, p))
                     .or_else(|| report_problem::ui_command(self, id, p))
                     .or_else(|| sender_images::ui_command(self, id, p));
@@ -5682,6 +5716,7 @@ impl MailApp {
         attachment_preview::poll(self, ctx);
         // One-click unsubscribes go one at a time, whatever message is shown (#1207).
         reading::unsubscribe::poll(self);
+        print::poll(self, ctx);
         self.apply_language();
         // The system's authorities for mail, once the host has read them: what was checked
         // without them is checked again (#30).

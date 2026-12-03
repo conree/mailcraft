@@ -98,6 +98,8 @@ fn export_name(app: &MailApp, id: &str, params: &Value) -> Option<String> {
             "ics",
         ),
         "file.exportContacts" => "contacts.vcf".to_string(),
+        // File › Print's Print to PDF, named after the message.
+        "ui.printToPdf" => crate::print::pdf_name(app)?,
         // Report a Problem on GitHub with the diagnostics: a file to attach on the page.
         "ui.reportProblem" if crate::report_problem::saves_file(params) => crate::report_problem::file_name(app),
         "mail.saveAttachment" => {

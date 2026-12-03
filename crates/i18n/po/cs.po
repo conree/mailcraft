@@ -1588,6 +1588,11 @@ msgid "All of them"
 msgstr "Všechny"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "All pages"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "All the conditions must hold"
@@ -4059,6 +4064,11 @@ msgid "Collapse the Ribbon"
 msgstr "Sbalit pás karet"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Color printing"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "Colour"
@@ -4283,6 +4293,11 @@ msgstr "Zkopírováno. Vložte to do e-mailu nebo chatu pro správce."
 #, fuzzy
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves MailCraft, once for everybody. Nothing is sent: paste it into mail or chat yourself."
 msgstr "Zkopíruje krátkou zprávu s adresou stránky Microsoftu, kde správce vaší organizace MailCraft schválí, jednou pro všechny. Nic se neodešle: vložte ji sami do e-mailu nebo chatu."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Copies:"
+msgstr ""
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4689,6 +4704,11 @@ msgstr "Aktuální poštovní schránka"
 #, fuzzy
 msgid "Current View"
 msgstr "Aktuální zobrazení"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Current page"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -10069,6 +10089,11 @@ msgstr "bře"
 msgid "March"
 msgstr "března"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Margins"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
 #, fuzzy
@@ -10235,7 +10260,7 @@ msgid "Merged PRs"
 msgstr "Sloučené PR"
 
 #. android, interface, name, ribbon, ribbon location
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/edit.rs crates/engine/src/cmd/format.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/unsubscribe.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Message"
 msgstr "Zpráva"
@@ -11410,6 +11435,11 @@ msgid "Next message"
 msgstr "Další zpráva"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Next page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Next week"
@@ -11745,6 +11775,11 @@ msgstr "Žádné zprávy."
 msgid "No new version is ready to install."
 msgstr "Žádná nová verze není připravena k instalaci."
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No page is chosen."
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
 #, fuzzy
@@ -11762,6 +11797,11 @@ msgstr "Pro tuto přílohu není k dispozici žádný pomocník náhledu."
 #, fuzzy
 msgid "No preview is available for this attachment."
 msgstr "Pro tuto přílohu není náhled k dispozici."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "No printer was found."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Hosted.kt
@@ -12418,6 +12458,11 @@ msgid "Nothing was done: what you were asked about has changed since. Ask again.
 msgstr "Nic se neudělalo: to, na co jste byli dotázáni, se mezitím změnilo. Zkuste to znovu."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Nothing was printed: {why}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Nothing was replaced: another mailbox opened in this window since you were asked. Ask again."
@@ -12820,6 +12865,11 @@ msgid "Only the beginning of this message is here. The rest downloads with the n
 msgstr "Je zde jen začátek této zprávy. Zbytek se stáhne při dalším Odeslat/přijmout."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Only the first {count} pages of the message are printed."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/address_book.rs
 #, fuzzy
 msgid "Only the first {n} are shown: type more of the name to find somebody else."
@@ -12948,6 +12998,11 @@ msgstr "Otevřít koncept"
 #, fuzzy
 msgid "Open Draft Attachment"
 msgstr "Otevřít přílohu konceptu"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Open File › Print first."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -13484,16 +13539,46 @@ msgid "Page opened."
 msgstr "Stránka otevřena."
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page orientation"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page size"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Page {n} of {count}"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "Page {page} of {pages}"
 msgstr "Stránka {page} z {pages}"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages are numbers from 1 to {count}, such as 1-3, 5."
+msgstr ""
 
 #. android, interface
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt crates/ui-egui/src/attachment_open.rs
 #, fuzzy
 msgid "Pages like this open in the browser, where scripts in them run. Open it only if you know who sent it and expect it."
 msgstr "Takové stránky se otevírají v prohlížeči, kde se spouštějí skripty, které obsahují. Otevřete ji, jen pokud víte, kdo ji poslal, a očekáváte ji."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Pages:"
+msgstr ""
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13954,6 +14039,11 @@ msgid "Previous message"
 msgstr "Předchozí zpráva"
 
 #. interface
+#: crates/ui-egui/src/print.rs
+msgid "Previous page"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/nav.rs
 #, fuzzy
 msgid "Primary"
@@ -13970,6 +14060,51 @@ msgstr "Jen primární pošta"
 #, fuzzy
 msgid "Primary, Social, Promotions, Updates and Forums, as Gmail sorts your Inbox. Your mail stays in the Inbox."
 msgstr "Primární, Sociální sítě, Reklamy, Aktualizace a Fóra, jak Gmail třídí vaši Doručenou poštu. Pošta zůstává v Doručené poště."
+
+#. command label, interface, ribbon location
+#: crates/engine/src/cmd/file.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs crates/ui-egui/src/ribbon.rs
+msgid "Print"
+msgstr ""
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Print Using the System Dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print range"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print sides"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/ribbon.rs
+msgid "Print the message being read"
+msgstr ""
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/print.rs
+msgid "Print to PDF"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Print using the system dialog"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Printing isn't available here."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -15584,7 +15719,7 @@ msgid "Saved to Drafts"
 msgstr "Uloženo do Konceptů"
 
 #. interface
-#: crates/ui-egui/src/files.rs
+#: crates/ui-egui/src/files.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "Saved {name}"
 msgstr "Uloženo: {name}"
@@ -15928,7 +16063,7 @@ msgid "Select a meeting first"
 msgstr "Nejprve vyberte schůzku"
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs crates/ui-egui/src/reading/invitation.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Select a message first"
 msgstr "Nejprve vyberte zprávu"
@@ -15938,6 +16073,11 @@ msgstr "Nejprve vyberte zprávu"
 #, fuzzy
 msgid "Select a message to read it."
 msgstr "Vyberte zprávu, kterou chcete číst."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Select a message, then choose Print."
+msgstr ""
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt
@@ -16462,6 +16602,16 @@ msgstr "Odesláno komu"
 #, fuzzy
 msgid "Sent to the MailCraft team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
 msgstr "Odesláno soukromě týmu MailCraftu. Pokud jde o skutečný problém, můžeme ho zveřejnit na GitHubu spolu s tím, co jste napsali, a s diagnostikou, abychom ho mohli sledovat. Vynechte vše soukromé."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to the printer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "Sent to {printer}"
+msgstr ""
 
 #. what a command says
 #: crates/model/src/sync/progress.rs
@@ -19478,6 +19628,11 @@ msgstr "Zprávu pro správce nešlo vytvořit."
 msgid "The message has no such attachment"
 msgstr "Zpráva takovou přílohu nemá"
 
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The message has nothing to print."
+msgstr ""
+
 #. what a command says
 #: crates/mobile/src/fetch.rs
 #, fuzzy
@@ -19497,7 +19652,7 @@ msgid "The message is too large to download on the phone."
 msgstr "Zpráva je příliš velká na stažení do telefonu."
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
+#: crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/print.rs
 #, fuzzy
 msgid "The message isn't there any more"
 msgstr "Zpráva už tam není"
@@ -19717,6 +19872,11 @@ msgstr "Místo, kde jsou uloženy vaše klíče (GnuPG, certifikáty systému ne
 #, fuzzy
 msgid "The port; leave it empty for the usual one"
 msgstr "Port; nechte prázdné pro obvyklý"
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "The print service stopped answering."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
@@ -21472,6 +21632,11 @@ msgstr "Tato zpráva je zašifrována způsobem, který MailCraft zatím neumí 
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Tato zpráva je v Nevyžádané poště: raději ji odstraňte, než abyste odhlašovali odběr."
+
+#. interface
+#: crates/ui-egui/src/print.rs
+msgid "This message is longer than {count} pages: only the first {count} are printed."
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs

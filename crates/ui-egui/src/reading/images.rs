@@ -320,6 +320,18 @@ impl Pictures {
         failed
     }
 
+    /// Every picture from the web the window holds the bytes of (File › Print draws them on its
+    /// pages as the reading pane does; none is downloaded for it).
+    pub(crate) fn remote_ready(&self) -> Vec<(Arc<str>, Arc<Vec<u8>>)> {
+        self.remote
+            .iter()
+            .filter_map(|(url, e)| match &e.state {
+                Remote::Ready(bytes) => Some((url.clone(), bytes.clone())),
+                Remote::Failed(_) => None,
+            })
+            .collect()
+    }
+
     /// Forget every picture from the web that is kept: they are asked for again when wanted.
     pub fn forget_remote(&mut self) {
         self.remote.clear();

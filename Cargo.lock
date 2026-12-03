@@ -3567,6 +3567,7 @@ dependencies = [
  "egui",
  "egui_kittest",
  "epaint",
+ "flate2",
  "image",
  "js-sys",
  "log",

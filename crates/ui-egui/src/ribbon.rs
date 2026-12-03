@@ -2940,6 +2940,20 @@ fn strip(app: &mut MailApp, ui: &mut Ui, tabs: &[&'static str], current: &str, i
                         if resp.clicked() {
                             let _ = app.run("ui.dialog", json!({"name": "commands"}));
                         }
+                        // Print, beside Search commands, where what the tabs leave of
+                        // the row has room for it: never over a tab.
+                        let label = tl!("Print");
+                        const GAP: f32 = 12.0;
+                        if ui.available_width() >= widgets::icon_text_width(ui, label) + GAP + 8.0 {
+                            ui.add_space(GAP);
+                            let enabled = app.enabled(crate::print::PRINT);
+                            let resp = widgets::icon_text_button(ui, "print", label, enabled);
+                            app.hit.add("printButton", 0, resp.rect);
+                            let sc = widgets::shortcut_text(app, crate::print::PRINT);
+                            if resp.on_hover_text(format!("{} ({sc})", tl!("Print the message being read"))).clicked() && enabled {
+                                let _ = app.run(crate::print::PRINT, json!({}));
+                            }
+                        }
                     });
                 }
             });

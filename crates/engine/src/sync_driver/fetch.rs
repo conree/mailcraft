@@ -161,6 +161,7 @@ pub fn needs_whole(s: &Session, id: &str, params: &Value) -> Option<Id> {
             | "mail.editDraft"
             | "mail.resend"
             | "file.exportMessage"
+            | "file.print"
             | "mail.saveAttachment"
             | "mail.saveAllAttachments"
             | "mail.openAttachment"
