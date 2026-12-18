@@ -63,6 +63,11 @@ mod kept;
 #[cfg(not(target_arch = "wasm32"))]
 mod kinds;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod languagetool;
+#[cfg(test)]
+#[cfg(not(target_arch = "wasm32"))]
+mod languagetool_tests;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod oauth;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod pictures;

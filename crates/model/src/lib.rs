@@ -31,6 +31,9 @@ pub mod digital_signature;
 pub mod encrypting;
 mod ews_server;
 pub mod gmail;
+pub mod grammar;
+#[cfg(test)]
+mod grammar_tests;
 pub mod headers;
 mod jmap_server;
 mod junk;
