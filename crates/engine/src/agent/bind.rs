@@ -181,7 +181,9 @@ pub fn object(id: &str) -> Option<Object> {
         // The custom dictionary (File › Options › Spelling).
         | "ui.dictionary.add"
         | "ui.dictionary.remove"
-        | "ui.dictionary.list" => Options,
+        | "ui.dictionary.list"
+        // Grammar from LanguageTool on this computer (#954).
+        | "ui.grammar" => Options,
         _ => return None,
     })
 }

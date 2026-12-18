@@ -102,10 +102,10 @@ fn put_files(attachments: &mut Vec<Attachment>, added: &[Attachment]) {
 
 /// Take the original out. `files` are a forward's files the original drew, taken off with it.
 /// `added` are pictures of a forward the text could not take, put among the files while it is out.
-fn take_out(c: &mut Compose, quote: Quote, files: Vec<Attachment>, added: Vec<Attachment>) {
+fn take_out(c: &mut Compose, quote: Quote, files: Vec<Attachment>, added: Vec<Attachment>, in_text: bool) {
     c.attachments.retain(|a| !files.iter().any(|f| same_part(a, f)));
     put_files(&mut c.attachments, &added);
-    c.quote_away = QuoteAway { quote: Some(quote), files, added };
+    c.quote_away = QuoteAway { quote: Some(quote), files, added, in_text };
     c.quote = None;
     c.note_body_edit();
     c.dirty = true;
@@ -171,7 +171,7 @@ fn edit_quote(s: &mut Session, _: &Value) -> CmdResult {
     } else {
         Vec::new()
     };
-    take_out(c, quote, files, added);
+    take_out(c, quote, files, added, true);
     Ok(json!({"picturesLeftOut": left_out}))
 }
 
@@ -182,7 +182,7 @@ fn remove_quote(s: &mut Session, _: &Value) -> CmdResult {
     let drawn = mailcraft_mime_model::drawn_parts(&quote.html, &parts);
     let files: Vec<Attachment> = parts.into_iter().enumerate().filter(|(i, _)| *i >= own && drawn.contains(i)).map(|(_, a)| a).collect();
     c.body.push_mark(Mark { picture: QUOTE_STEP, width: None });
-    take_out(c, quote, files, Vec::new());
+    take_out(c, quote, files, Vec::new(), false);
     Ok(json!({}))
 }
 

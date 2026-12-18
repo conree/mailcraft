@@ -401,7 +401,7 @@ const ORIGINAL: &str = "-----Original Message-----";
 /// Where a plain-text quoted original starts, in characters: the blank line before its opening
 /// line, in whichever interface language wrote it. `None` when the text has no such line. An HTML
 /// original is not in the body, so this is only for a quote written into the text.
-pub(super) fn plain_quote_start(text: &str) -> Option<usize> {
+pub(crate) fn plain_quote_start(text: &str) -> Option<usize> {
     let mut best: Option<usize> = None;
     for lang in mailcraft_i18n::Lang::ALL {
         let marker = format!("\n\n{}", lang.t(ORIGINAL));
@@ -1500,6 +1500,7 @@ fn reopened(s: &Session, m: &Message) -> Compose {
         send_at: m.send_at,
         in_reply_to: m.in_reply_to.clone(),
         references: m.references.clone(),
+        reopened: true,
         ..Default::default()
     }
 }

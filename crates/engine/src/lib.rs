@@ -43,6 +43,9 @@ mod digital_signature;
 #[cfg(test)]
 mod digital_signature_tests;
 pub mod gmail;
+pub mod grammar;
+#[cfg(test)]
+mod grammar_tests;
 pub mod import_pst;
 pub mod import_tree;
 pub mod io;

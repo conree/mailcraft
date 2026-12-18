@@ -641,6 +641,9 @@ const SETTINGS: &[&str] = &[
     "ui.dictionary.add",
     "ui.dictionary.remove",
     "ui.dictionary.list",
+    // Turned on, the owner's words go to the LanguageTool server on this computer (#954): only
+    // the owner turns that on.
+    "ui.grammar",
     // Hides the sender-warning banner of a message (#508): an agent must not be able to quiet
     // the owner's phishing warning.
     "mail.dismissWarnings",
