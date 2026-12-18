@@ -50,6 +50,9 @@
 //! `{"host": {"ownKeys": true}}` lists two made-up keys of the owner's in File › Options › Security (#30).
 //! `{"host": {"printers": true}}` has two made-up printers for File › Print (#32), the first the
 //! default, as a host lists them; a job sent to one is taken and goes nowhere.
+//! `{"host": {"grammar": "found"}}` has a stand-in for the LanguageTool server on this computer
+//! (#954) find "Thiss" and "They was" in a message being written (`"noServer"`: nothing answers);
+//! turn checking on with `ui.grammar`.
 //! `{"host": {"pictures": true}}` lets pictures on the web be downloaded, each a drawn stand-in
 //! (nothing is fetched), so that the pictures bar offers what it does in the app.
 //! `{"host": {"tasksWork": true}}` has every Microsoft account's To Do work, so that the window
@@ -941,6 +944,39 @@ fn main() {
                 harness.state_mut().services.pictures = Some(Box::new(|address: String, _keep: bool| {
                     let (tx, rx) = channel();
                     let _ = tx.send(Ok(stand_in_picture(&address)));
+                    rx
+                }));
+            }
+            // A stand-in for the LanguageTool server on this computer (#954): `"found"` finds
+            // "Thiss" and "They was" wherever they are, `"noServer"` has nothing answer. Nothing
+            // is sent anywhere.
+            if let Some(how) = said.get("grammar").and_then(|v| v.as_str()) {
+                let answers = how == "found";
+                harness.state_mut().services.grammar = Some(Box::new(move |job: mailcraft_model::grammar::GrammarJob| {
+                    use mailcraft_model::grammar::{Failure, Found, Problem};
+                    let (tx, rx) = channel();
+                    if !answers {
+                        let _ = tx.send(Err(Failure::NoServer));
+                        return rx;
+                    }
+                    let mut problems = Vec::new();
+                    for (words, message, better) in [
+                        ("Thiss", "Possible spelling mistake found.", vec!["This", "Thus"]),
+                        ("They was", "The verb 'was' does not agree with 'They'. Did you mean 'They were'?", vec!["They were"]),
+                    ] {
+                        for (at, _) in job.text.match_indices(words) {
+                            let from = job.text[..at].chars().count();
+                            problems.push(Problem {
+                                from,
+                                to: from + words.chars().count(),
+                                message: message.into(),
+                                replacements: better.iter().map(|b| b.to_string()).collect(),
+                                rule: "STAND_IN".into(),
+                            });
+                        }
+                    }
+                    problems.sort_by_key(|p| p.from);
+                    let _ = tx.send(Ok(Found { problems, partial: false }));
                     rx
                 }));
             }

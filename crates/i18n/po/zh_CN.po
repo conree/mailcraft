@@ -2462,6 +2462,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "再次请求下载未能下载的图片。"
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "向本机上的 LanguageTool 服务器（端口 8081）查询您所写的内容。只发送签名上方您自己的文字，绝不发送引用的原始邮件；任何内容都不会离开本机。"
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3833,6 +3839,12 @@ msgstr "再次检查"
 msgid "Check Calendar Connection"
 msgstr "检查日历连接"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "使用本地 LanguageTool 检查语法"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3892,6 +3904,12 @@ msgstr "Check for new fonts"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "检查新版本"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "使用本地 LanguageTool 检查语法和风格"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8101,6 +8119,42 @@ msgstr "无法以这种方式读取 Google 日历和联系人。请输入另一�
 #, fuzzy
 msgid "Grab bag"
 msgstr "名称云"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "语法检查已暂停：MailCraft 在此无法区分您自己的文字与引用的原始邮件或签名。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "语法检查：LanguageTool 返回了错误 ({status})。稍后重试。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "语法检查：LanguageTool 响应时间过长。稍后重试。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "语法检查：无法读取 LanguageTool 的响应。稍后重试。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "语法检查：本机上没有 LanguageTool 服务器响应。稍后重试。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "语法或风格"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12728,6 +12782,12 @@ msgid "No folders match"
 msgstr "没有匹配的文件夹"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "没有语法建议"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -13981,6 +14041,12 @@ msgstr[0] "仅打印前 {n} 页：其余部分被省略"
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "只有会议组织者可以更改会议时间。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "这封长邮件只检查开头部分的语法。"
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16050,6 +16116,12 @@ msgstr "移除延迟"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "请移除他们，或不加密发送邮件：途中任何人都可以读取。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "删除这些文字"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21233,6 +21305,12 @@ msgstr "合并后联系人的 {field} 将超出大小上限（当前 {now}，上
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "邮件正文显示在浅色页面上，与发件人制作的样子一致。邮件头仍为深色。可在单封邮件的菜单中单独更改。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "邮件在检查后已更改；未使用该建议。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

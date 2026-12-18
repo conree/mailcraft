@@ -2468,6 +2468,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "Kérd meg még egyszer azokat a képeket, amiket nem lehet letölteni."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "A gépen futó LanguageTool-kiszolgáló (8081-es port) megkérdezése arról, amit ír. Csak az aláírás feletti saját szavai kerülnek elküldésre, idézett eredeti soha; semmi sem hagyja el ezt a gépet."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3838,6 +3844,12 @@ msgstr "Ellenőrizze újra"
 msgid "Check Calendar Connection"
 msgstr "Naptárkapcsolat ellenőrzése"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "Nyelvtan ellenőrzése helyi LanguageTool-lal"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3897,6 +3909,12 @@ msgstr "Check for new fonts"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "Új verziók ellenőrzése"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "Nyelvtan és stílus ellenőrzése helyi LanguageTool-lal"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8105,6 +8123,42 @@ msgstr "A Google naptárai és névjegyei így nem olvashatók. Írja be egy má
 #, fuzzy
 msgid "Grab bag"
 msgstr "Fogd a táskát!"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "A nyelvtani ellenőrzés szünetel: a MailCraft itt nem tudja megkülönböztetni a saját szavait az idézett eredetitől vagy az aláírástól."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "Nyelvtani ellenőrzés: a LanguageTool hibával válaszolt ({status}). Hamarosan újra próbálkozik."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "Nyelvtani ellenőrzés: a LanguageTool túl lassan válaszolt. Hamarosan újra próbálkozik."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "Nyelvtani ellenőrzés: a LanguageTool válasza nem olvasható. Hamarosan újra próbálkozik."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "Nyelvtani ellenőrzés: ezen a gépen nem válaszol LanguageTool-kiszolgáló. Hamarosan újra próbálkozik."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "Nyelvtan vagy stílus"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12735,6 +12789,12 @@ msgid "No folders match"
 msgstr "Nincs megfelelő mappa"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "Nincs nyelvtani javaslat"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -13989,6 +14049,12 @@ msgstr[1] "Csak az első {n} oldal kerül nyomtatásra: a többi kimarad"
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "Csak a találkozó szervezője tudja megváltoztatni az idejét."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "Ennek a hosszú üzenetnek csak az eleje kap nyelvtani ellenőrzést."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16057,6 +16123,12 @@ msgstr "Késleltetés eltávolítása"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "Távolítsa el őket, vagy küldje el az üzenetet titkosítás nélkül: bárki elolvashatja útközben."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "A szavak eltávolítása"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21246,6 +21318,12 @@ msgstr "Az egyesített kapcsolat {field} túl nagy ({now}, a legtöbb {max}), í
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "Az üzenet szövege világos oldalon jelenik meg, ahogyan a feladó készítette. A fejléc sötét marad. Egy üzenetnél a menüjében módosítható."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "Az üzenet az ellenőrzés óta megváltozott; a javaslat nem lett alkalmazva."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

@@ -2464,6 +2464,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "ダウンロードできなかった画像を、もう一度要求します。"
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "このコンピューター上の LanguageTool サーバー（ポート 8081）に、入力した文章について問い合わせます。送信されるのは署名より上のご自身の文章だけで、引用された元のメッセージは送信されません。このコンピューターの外には何も送られません。"
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3836,6 +3842,12 @@ msgstr "再確認"
 msgid "Check Calendar Connection"
 msgstr "予定表の接続確認"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "ローカルの LanguageTool で文法をチェック"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3895,6 +3907,12 @@ msgstr "新しいフォントの確認"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "新しいバージョンの確認"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "ローカルの LanguageTool で文法とスタイルをチェック"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8105,6 +8123,42 @@ msgstr "Google の予定表と連絡先はこの方法では読み取れませ�
 #, fuzzy
 msgid "Grab bag"
 msgstr "その他"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "文法チェックを一時停止中: ここでは MailCraft がご自身の文章と引用元や署名を区別できません。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "文法チェック: LanguageTool がエラーで応答しました ({status})。まもなく再試行します。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "文法チェック: LanguageTool の応答に時間がかかりすぎました。まもなく再試行します。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "文法チェック: LanguageTool の応答を読み取れませんでした。まもなく再試行します。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "文法チェック: このコンピューターで応答する LanguageTool サーバーがありません。まもなく再試行します。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "文法またはスタイル"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12734,6 +12788,12 @@ msgid "No folders match"
 msgstr "一致するフォルダーはありません"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "文法の候補はありません"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -13987,6 +14047,12 @@ msgstr[0] "最初の{n}ページだけが印刷されます。残りは省かれ
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "会議の時間を変更できるのは、開催者のみです。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "この長いメッセージは冒頭部分だけ文法がチェックされます。"
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16058,6 +16124,12 @@ msgstr "遅延を解除"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "削除するか、暗号化せずに送信してください。途中で誰でも読める可能性があります。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "これらの語を削除"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21246,6 +21318,12 @@ msgstr "統合後の連絡先の {field}が大きすぎる ({now}、最大 {max}
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "メッセージの本文は、差出人が作成したとおり明るい背景で表示されます。ヘッダーは暗いままです。メッセージごとにメニューから変更できます。"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "チェック後にメッセージが変更されたため、候補は使用されませんでした。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

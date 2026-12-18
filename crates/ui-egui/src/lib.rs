@@ -209,6 +209,9 @@ mod google_registration_tests;
 mod google_revoke;
 #[cfg(test)]
 mod google_revoke_tests;
+pub mod grammar;
+#[cfg(test)]
+mod grammar_tests;
 pub mod graph_fetch;
 mod graph_switch;
 #[cfg(test)]
@@ -443,6 +446,10 @@ pub use unconfirmed::ConfirmedMailbox;
 pub struct Services {
     /// Local system dictionaries for the message composer, when the host provides them.
     pub spelling: Option<spelling::Host>,
+    /// Desktop: ask the LanguageTool server on this computer about the owner's words on a thread
+    /// of its own, and wake the window with what it said ([`grammar`], #954). Only ever called
+    /// while the owner has turned it on. Absent in the browser.
+    pub grammar: Option<grammar::Host>,
     /// The Windows host reads the local Recent Items folder on a worker, only when asked by the owner.
     pub recent_attachments: Option<recent_attachments::Loader>,
 
@@ -1194,6 +1201,10 @@ pub struct UiState {
     /// Skip a word that contains a digit.
     #[serde(deserialize_with = "spelling::read_on")]
     pub spelling_ignore_numbers: bool,
+    /// Check grammar and style with the LanguageTool server on this computer (#954). Off unless
+    /// the owner turns it on; anything but `true` in the file is off.
+    #[serde(deserialize_with = "theme::lenient_bool")]
+    pub grammar_local: bool,
     /// File › Options › Mail, "Open new messages, replies and forwards in a new window" (#286):
     /// New Email, a reply or a forward the owner starts opens in a window of its own rather than
     /// in the reading pane. Off unless the owner turns it on; kept as `repliesInWindow`.
@@ -1355,6 +1366,7 @@ impl Default for UiState {
             custom_dictionary: Vec::new(),
             spelling_ignore_uppercase: true,
             spelling_ignore_numbers: true,
+            grammar_local: false,
             replies_in_window: false,
             show_bcc: false,
             show_cc: false,
@@ -1495,6 +1507,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "Ignore All",
         "Message",
         r#"{"word": string} — ignore the word until MailCraft quits (not saved). A duplicate is a success. A full list (10000 words) is an error. Answers {"word", "ignored": true}"#,
+    ),
+    (
+        "ui.grammar",
+        "Check Grammar with Local LanguageTool",
+        "File › Options",
+        r#"{"local"?: bool} — check grammar and style in the message being written with the LanguageTool server on this computer (127.0.0.1, port 8081; off unless turned on). Only the owner's words above the signature are sent, never a quoted original; where that can't be told, nothing is. With no params, answers {"local", "available": bool (this build can ask one)}"#,
     ),
     ("ui.dictionary.list", "List Dictionary", "File › Options", r#"{} — the custom dictionary, the owner's words. Answers {"words": [string]}"#),
     ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"classicLight"|"dark"|"system"}"#),
@@ -2034,6 +2052,8 @@ pub struct MailApp {
     /// Bumped when as-you-type, the default language, the custom dictionary, Ignore All or the
     /// ignore switches change, so a cached check is done again.
     pub(crate) spelling_rev: u64,
+    /// Grammar checks of the messages being written ([`grammar`]).
+    pub(crate) grammar: grammar::Grammar,
     pub services: Services,
     pub dialog: Option<dialogs::Dialog>,
     /// The contacts picked together in the People list with Ctrl (⌘ on a Mac) and a click, the
@@ -2551,6 +2571,7 @@ impl MailApp {
             ui: UiState::default(),
             spelling_ignored: Default::default(),
             spelling_rev: 0,
+            grammar: Default::default(),
             attachment_selection: None,
             attachment_preview: None,
             pending_attachment_preview: None,
@@ -3548,6 +3569,9 @@ impl MailApp {
             return Some(r);
         }
         if let Some(r) = spelling::command(self, id, p) {
+            return Some(r);
+        }
+        if let Some(r) = grammar::command(self, id, p) {
             return Some(r);
         }
         Some(match id {

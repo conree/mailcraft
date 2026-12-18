@@ -250,6 +250,7 @@ const ROWS: &[(&str, &str, Setup)] = &[
     ("ui.dictionary.add", r#"{"word": "colour"}"#, Setup::None),
     ("ui.dictionary.remove", r#"{"word": "colour"}"#, Setup::None),
     ("ui.dictionary.list", "{}", Setup::None),
+    ("ui.grammar", r#"{"local": true}"#, Setup::None),
     ("signature.set", r#"{"name": "x", "text": "y"}"#, Setup::None),
     ("signature.remove", r#"{"name": "Standard"}"#, Setup::None),
     ("signature.rename", r#"{"from": "Standard", "to": "y"}"#, Setup::None),

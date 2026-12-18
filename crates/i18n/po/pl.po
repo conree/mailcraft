@@ -2474,6 +2474,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "Poproś jeszcze raz o obrazy, których nie udało się pobrać."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "Pytaj serwer LanguageTool na tym komputerze (port 8081) o to, co piszesz. Wysyłane są tylko Twoje własne słowa nad podpisem, nigdy cytowany oryginał; nic nie opuszcza tego komputera."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3847,6 +3853,12 @@ msgstr "Sprawdź ponownie"
 msgid "Check Calendar Connection"
 msgstr "Sprawdź połączenie z kalendarzem"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "Sprawdzaj gramatykę lokalnym LanguageTool"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3906,6 +3918,12 @@ msgstr "Check for new fonts"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "Sprawdzaj nowe wersje"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "Sprawdzaj gramatykę i styl lokalnym LanguageTool"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8144,6 +8162,42 @@ msgstr "Kalendarzy i kontaktów Google nie można odczytać w ten sposób. Wpisz
 #, fuzzy
 msgid "Grab bag"
 msgstr "Różności"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "Sprawdzanie gramatyki wstrzymane: MailCraft nie potrafi tu odróżnić Twoich słów od cytowanego oryginału lub podpisu."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "Sprawdzanie gramatyki: LanguageTool odpowiedział błędem ({status}). Ponowna próba wkrótce."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "Sprawdzanie gramatyki: LanguageTool odpowiadał zbyt długo. Ponowna próba wkrótce."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "Sprawdzanie gramatyki: nie można odczytać odpowiedzi LanguageTool. Ponowna próba wkrótce."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "Sprawdzanie gramatyki: na tym komputerze nie odpowiada żaden serwer LanguageTool. Ponowna próba wkrótce."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "Gramatyka lub styl"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12783,6 +12837,12 @@ msgid "No folders match"
 msgstr "Żaden folder nie pasuje"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "Brak sugestii gramatycznych"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -14038,6 +14098,12 @@ msgstr[2] "Drukowanych jest tylko pierwszych {n} stron: reszta zostaje pominięt
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "Tylko organizator spotkania może zmienić jego termin."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "Gramatyka jest sprawdzana tylko na początku tej długiej wiadomości."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16111,6 +16177,12 @@ msgstr "Usuń opóźnienie"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "Usuń ich albo wyślij wiadomość bez szyfrowania: każdy po drodze może ją przeczytać."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "Usuń te słowa"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21314,6 +21386,12 @@ msgstr "Pole {field} scalonego kontaktu byłoby zbyt duże ({now}, najwyżej {ma
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "Treść wiadomości jest wyświetlana na jasnej stronie, tak jak przygotował ją nadawca. Nagłówek pozostaje ciemny. Dla pojedynczej wiadomości można to zmienić w jej menu."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "Wiadomość zmieniła się od sprawdzenia; sugestia nie została użyta."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

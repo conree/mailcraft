@@ -2471,6 +2471,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "İndirilemeyen resimleri bir kez daha iste."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "Yazdıklarınızı bu bilgisayardaki LanguageTool sunucusuna (bağlantı noktası 8081) sorar. Yalnızca imzanın üstündeki kendi sözcükleriniz gönderilir, alıntılanan özgün ileti asla; hiçbir şey bu bilgisayardan çıkmaz."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3844,6 +3850,12 @@ msgstr "Yeniden Denetle"
 msgid "Check Calendar Connection"
 msgstr "Takvim Bağlantısını Denetle"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "Dilbilgisini yerel LanguageTool ile denetle"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3903,6 +3915,12 @@ msgstr "Yeni yazı tiplerini denetle"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "Yeni sürümleri denetle"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "Dilbilgisi ve üslubu yerel LanguageTool ile denetle"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8127,6 +8145,42 @@ msgstr "Google takvimleri ve kişileri bu yolla okunamaz. Bunların bulunduğu b
 #, fuzzy
 msgid "Grab bag"
 msgstr "Karışık seçki"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "Dilbilgisi denetimi duraklatıldı: MailCraft burada kendi sözcüklerinizi alıntılanan özgün iletiden veya imzadan ayıramıyor."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "Dilbilgisi denetimi: LanguageTool bir hatayla yanıt verdi ({status}). Birazdan yeniden denenecek."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "Dilbilgisi denetimi: LanguageTool çok geç yanıt verdi. Birazdan yeniden denenecek."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "Dilbilgisi denetimi: LanguageTool yanıtı okunamadı. Birazdan yeniden denenecek."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "Dilbilgisi denetimi: bu bilgisayarda yanıt veren bir LanguageTool sunucusu yok. Birazdan yeniden denenecek."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "Dilbilgisi veya üslup"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12761,6 +12815,12 @@ msgid "No folders match"
 msgstr "Eşleşen klasör yok"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "Dilbilgisi önerisi yok"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -14015,6 +14075,12 @@ msgstr[1] "Yalnızca ilk {n} sayfa yazdırılır: geri kalanı dışarıda bıra
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "Toplantının saatini yalnızca düzenleyen değiştirebilir."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "Bu uzun iletinin yalnızca başı dilbilgisi açısından denetlenir."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16087,6 +16153,12 @@ msgstr "Gecikmeyi kaldır"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "Onları kaldırın ya da iletiyi şifrelemeden gönderin: yoldaki herkes okuyabilir."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "Bu sözcükleri kaldır"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21283,6 +21355,12 @@ msgstr "Birleştirilen kişinin {field} alanı çok büyük olacaktı ({now}, en
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "İleti gövdesi, gönderenin oluşturduğu gibi açık bir sayfada çizilir. Üstbilgi koyu kalır. Bunu tek bir ileti için o iletinin menüsünden değiştirebilirsiniz."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "İleti denetlendikten sonra değişti; öneri kullanılmadı."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

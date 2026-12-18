@@ -2468,6 +2468,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "Volver a pedir las imágenes que no se pudieron descargar."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "Consultar al servidor LanguageTool de este equipo (puerto 8081) sobre lo que escribe. Solo se envían sus propias palabras por encima de la firma, nunca un original citado; nada sale de este equipo."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3838,6 +3844,12 @@ msgstr "Comprobar de nuevo"
 msgid "Check Calendar Connection"
 msgstr "Comprobar conexión del calendario"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "Revisar gramática con LanguageTool local"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3897,6 +3909,12 @@ msgstr "Check for new fonts"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "Buscar nuevas versiones"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "Revisar gramática y estilo con LanguageTool local"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8111,6 +8129,42 @@ msgstr "Los calendarios y contactos de Google no se pueden leer de esta forma. E
 #, fuzzy
 msgid "Grab bag"
 msgstr "Mezcla"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "Revisión gramatical en pausa: MailCraft no puede distinguir aquí sus propias palabras del original citado o de la firma."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "Revisión gramatical: LanguageTool respondió con un error ({status}). Se volverá a intentar en breve."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "Revisión gramatical: LanguageTool tardó demasiado en responder. Se volverá a intentar en breve."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "Revisión gramatical: no se pudo leer la respuesta de LanguageTool. Se volverá a intentar en breve."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "Revisión gramatical: ningún servidor LanguageTool responde en este equipo. Se volverá a intentar en breve."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "Gramática o estilo"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12743,6 +12797,12 @@ msgid "No folders match"
 msgstr "Ninguna carpeta coincide"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "No hay sugerencias gramaticales"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -13997,6 +14057,12 @@ msgstr[1] "Solo se imprimen las primeras {n} páginas: el resto se omite"
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "Solo el organizador de la reunión puede cambiar su hora."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "Solo se revisa la gramática del principio de este mensaje largo."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16066,6 +16132,12 @@ msgstr "Quitar el retraso"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "Quítelos, o envíe el mensaje sin cifrado: cualquiera en el camino puede leerlo."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "Quitar estas palabras"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21253,6 +21325,12 @@ msgstr "El campo {field} del contacto combinado sería demasiado grande ({now}, 
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "El cuerpo del mensaje se muestra sobre una página clara, tal como lo hizo su remitente. La cabecera sigue siendo oscura. Puede cambiarlo para un solo mensaje en su menú."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "El mensaje cambió desde que se revisó; no se usó la sugerencia."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

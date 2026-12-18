@@ -1286,6 +1286,7 @@ fn services(
     #[cfg(target_os = "linux")]
     let goa_ctx = ctx.clone();
     let revoke_ctx = ctx.clone();
+    let grammar_ctx = ctx.clone();
     let (sync_ctx, sign_in_ctx, graph_ctx, mx_ctx, test_ctx) = (ctx.clone(), ctx.clone(), ctx.clone(), ctx.clone(), ctx);
     let sync_cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let cancel = sync_cancel.clone();
@@ -1401,6 +1402,11 @@ fn services(
                 }
                 revoked
             })
+        })),
+        // Grammar from the LanguageTool server on this computer (#954), asked only while the
+        // owner has it on: a thread of its own a check, which blocks for a few seconds at most.
+        grammar: Some(Box::new(move |job: mailcraft_model::grammar::GrammarJob| {
+            background(&grammar_ctx, "grammar", move || mailcraft_net::languagetool::check(&job))
         })),
         graph: Some(Box::new({
             let host = host.clone();

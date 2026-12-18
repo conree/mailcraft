@@ -2468,6 +2468,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "בקשו שוב את התמונות שלא ניתן היה להוריד."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "שאילת שרת LanguageTool במחשב זה (פתחה 8081) על המילים שאתם כותבים. רק המילים שלכם מעל החתימה נשלחות אליו, אף פעם לא מקור מצוטט; דבר אינו יוצא מהמחשב."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3841,6 +3847,12 @@ msgstr "בדיקה חוזרת"
 msgid "Check Calendar Connection"
 msgstr "בדיקת החיבור ללוח השנה"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "בדיקת דקדוק באמצעות LanguageTool מקומי"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3900,6 +3912,12 @@ msgstr "בדיקה אם יש גופנים חדשים"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "בדיקת גרסאות חדשות"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "בדיקת דקדוק וסגנון באמצעות LanguageTool מקומי"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8124,6 +8142,42 @@ msgstr "אי אפשר לקרוא כך לוחות שנה ואנשי קשר של G
 #, fuzzy
 msgid "Grab bag"
 msgstr "שונות"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "בדיקת הדקדוק מושהית: כאן MailCraft לא יכול להבחין בין המילים שלכם לבין המקור המצוטט או החתימה."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "בדיקת דקדוק: LanguageTool ענה בשגיאה ({status}). ניסיון חוזר בקרוב."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "בדיקת דקדוק: LanguageTool התמהמה מדי בתשובה. ניסיון חוזר בקרוב."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "בדיקת דקדוק: לא ניתן לקרוא את תשובת LanguageTool. ניסיון חוזר בקרוב."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "בדיקת דקדוק: אף שרת LanguageTool אינו עונה במחשב זה. ניסיון חוזר בקרוב."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "דקדוק או סגנון"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12758,6 +12812,12 @@ msgid "No folders match"
 msgstr "לא נמצאו תיקיות מתאימות"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "אין הצעות דקדוק"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -14012,6 +14072,12 @@ msgstr[1] "רק {n} העמודים הראשונים מודפסים: השאר מ�
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "רק מארגן הפגישה יכול לשנות את מועדה."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "רק תחילת ההודעה הארוכה הזו נבדקת לדקדוק."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16084,6 +16150,12 @@ msgstr "ביטול ההשהיה"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "הסירו אותם, או שלחו את ההודעה ללא הצפנה: כל מי שבדרך יכול לקרוא אותה."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "הסרת המילים האלה"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21280,6 +21352,12 @@ msgstr "השדה {field} של איש הקשר הממוזג יהיה גדול מ�
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "גוף ההודעה מוצג על דף בהיר, כפי שיצר אותו השולח. הכותרת נשארת כהה. ניתן לשנות זאת להודעה אחת בתפריט שלה."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "ההודעה השתנתה מאז שנבדקה; ההצעה לא הוחלה."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

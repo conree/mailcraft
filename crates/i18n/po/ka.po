@@ -2469,6 +2469,12 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr "სურათების, რომლებიც ვერ ჩამოიტვირთა, კიდევ ერთხელ მოთხოვნა."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr "ამ კომპიუტერზე არსებულ LanguageTool სერვერს (პორტი 8081) ეკითხება იმაზე, რასაც წერთ. იგზავნება მხოლოდ თქვენი სიტყვები ხელმოწერის ზემოთ, ციტირებული ორიგინალი — არასოდეს; ამ კომპიუტერს არაფერი ტოვებს."
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 #, fuzzy
 msgid "Ask the account's server for the calendar round this meeting now."
@@ -3841,6 +3847,12 @@ msgstr "ხელახლა შემოწმება"
 msgid "Check Calendar Connection"
 msgstr "კალენდრის კავშირის შემოწმება"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Check Grammar with Local LanguageTool"
+msgstr "გრამატიკის შემოწმება ადგილობრივი LanguageTool-ით"
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -3900,6 +3912,12 @@ msgstr "ახალი შრიფტების შემოწმება"
 #, fuzzy
 msgid "Check for new versions"
 msgstr "ახალი ვერსიების შემოწმება"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Check grammar and style with local LanguageTool"
+msgstr "გრამატიკისა და სტილის შემოწმება ადგილობრივი LanguageTool-ით"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -8124,6 +8142,42 @@ msgstr "Google-ის კალენდრებისა და კონტ�
 #, fuzzy
 msgid "Grab bag"
 msgstr "შერეული"
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr "გრამატიკის შემოწმება შეჩერებულია: აქ MailCraft ვერ არჩევს თქვენს სიტყვებს ციტირებული ორიგინალისგან ან ხელმოწერისგან."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr "გრამატიკის შემოწმება: LanguageTool-მა შეცდომით უპასუხა ({status}). მალე ისევ ვცდით."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr "გრამატიკის შემოწმება: LanguageTool-მა პასუხს ძალიან დიდხანს მოანდომა. მალე ისევ ვცდით."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr "გრამატიკის შემოწმება: LanguageTool-ის პასუხი ვერ წაიკითხა. მალე ისევ ვცდით."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr "გრამატიკის შემოწმება: ამ კომპიუტერზე LanguageTool სერვერი არ პასუხობს. მალე ისევ ვცდით."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Grammar or style"
+msgstr "გრამატიკა ან სტილი"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/theme/accent.rs
@@ -12758,6 +12812,12 @@ msgid "No folders match"
 msgstr "შესაბამისი საქაღალდე არ არის"
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "No grammar suggestions"
+msgstr "გრამატიკული შემოთავაზებები არ არის"
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 #, fuzzy
 msgid "No information"
@@ -14012,6 +14072,12 @@ msgstr[1] "იბეჭდება მხოლოდ პირველი {n}
 #, fuzzy
 msgid "Only the meeting's organizer can change its time."
 msgstr "შეხვედრის დროის შეცვლა მხოლოდ მის ორგანიზატორს შეუძლია."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Only the start of this long message is checked for grammar."
+msgstr "ამ გრძელ შეტყობინებაში გრამატიკა მხოლოდ დასაწყისში მოწმდება."
 
 #. interface
 #: crates/ui-egui/src/view_source.rs
@@ -16084,6 +16150,12 @@ msgstr "დაყოვნების მოხსნა"
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
 msgstr "ამოშალეთ ისინი ან გააგზავნეთ შეტყობინება დაშიფვრის გარეშე: გზაში ნებისმიერს შეუძლია წაიკითხოს."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "Remove these words"
+msgstr "ამ სიტყვების წაშლა"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21279,6 +21351,12 @@ msgstr "გაერთიანებული კონტაქტის ვ�
 #, fuzzy
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
 msgstr "წერილის ტექსტი ნაჩვენებია ღია გვერდზე, ისე როგორც გამგზავნმა შექმნა. სათაური რჩება მუქი. ერთი წერილისთვის ამის შეცვლა მის მენიუშია შესაძლებელი."
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+#, fuzzy
+msgid "The message changed since it was checked; the suggestion wasn't used."
+msgstr "შეტყობინება შემოწმების შემდეგ შეიცვალა; შემოთავაზება არ იქნა გამოყენებული."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt

@@ -2051,6 +2051,11 @@ msgid "Ask once more for the pictures that couldn't be downloaded."
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Ask the LanguageTool server on this computer (port 8081) about the words you write. Only your own words above the signature are sent to it, never a quoted original; nothing leaves this computer."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/reading/invitation.rs
 msgid "Ask the account's server for the calendar round this meeting now."
 msgstr ""
@@ -3190,6 +3195,11 @@ msgstr ""
 msgid "Check Calendar Connection"
 msgstr ""
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Check Grammar with Local LanguageTool"
+msgstr ""
+
 #. command label, interface
 #: crates/engine/src/cmd/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs
 msgid "Check Names"
@@ -3238,6 +3248,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Check for new versions"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Check grammar and style with local LanguageTool"
 msgstr ""
 
 #. interface
@@ -6740,6 +6755,36 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/credits.rs
 msgid "Grab bag"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar checking is paused: MailCraft can't tell your own words apart from the quoted original or the signature here."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar checking: LanguageTool answered with an error ({status}). Trying again shortly."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar checking: LanguageTool took too long to answer. Trying again shortly."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar checking: LanguageTool's answer couldn't be read. Trying again shortly."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar checking: no LanguageTool server answers on this computer. Trying again shortly."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Grammar or style"
 msgstr ""
 
 #. interface, name
@@ -10574,6 +10619,11 @@ msgid "No folders match"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "No grammar suggestions"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/scheduling.rs
 msgid "No information"
 msgstr ""
@@ -11618,6 +11668,11 @@ msgstr[1] ""
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
 msgid "Only the meeting's organizer can change its time."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Only the start of this long message is checked for grammar."
 msgstr ""
 
 #. interface
@@ -13333,6 +13388,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/encryption.rs
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "Remove these words"
 msgstr ""
 
 #. interface
@@ -17635,6 +17695,11 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsScreen.kt
 msgid "The message body is drawn on a light page, as its sender made it. The header stays dark. You can change it for one message in its menu."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/grammar.rs
+msgid "The message changed since it was checked; the suggestion wasn't used."
 msgstr ""
 
 #. android
