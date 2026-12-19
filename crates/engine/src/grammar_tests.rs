@@ -292,3 +292,57 @@ fn a_reopened_message_with_its_signature_marked_sends_the_words_above_it() {
     let sent = checked(&s);
     assert!(sent.text.contains("Lisbon conference") && !sent.text.contains("Marked Signature"), "{:?}", sent.text);
 }
+
+#[test]
+fn a_replys_original_stays_withheld_once_its_opening_line_is_deleted() {
+    let mut s = session();
+    let id = in_folder(&s, FolderKind::Inbox, "RE: Release checklist");
+    run(&mut s, "mail.reply", json!({"id": id}));
+    // Without a signature, so nothing but the opening line marked where the original began.
+    let c = s.compose.as_mut().unwrap();
+    let paragraphs: Vec<_> = c.body.text().paragraphs().iter().filter(|p| !p.signature).cloned().collect();
+    c.body = mailcraft_model::RichBody::new(mailcraft_model::RichText::from_paragraphs(paragraphs));
+    let (from, to) = place(&s, "-----Original Message-----");
+    run(&mut s, "compose.replaceText", json!({"from": from, "to": to, "expected": "-----Original Message-----", "text": ""}));
+    assert!(!s.compose.as_ref().unwrap().body.plain().contains("Original Message"));
+    assert!(s.compose.as_ref().unwrap().body.plain().contains("Tomás"), "the original is still there");
+    assert_eq!(to_check(&s), Err(Withheld::OriginalInText));
+}
+
+#[test]
+fn a_reply_without_its_original_is_still_checked() {
+    let mut s = session();
+    s.prefs.quote_on_reply = false;
+    let id = in_folder(&s, FolderKind::Inbox, "RE: Release checklist");
+    run(&mut s, "mail.reply", json!({"id": id}));
+    assert!(!s.compose.as_ref().unwrap().original_in_text);
+    write(&mut s, "Looks good to me.");
+    assert!(checked(&s).text.starts_with("Looks good to me."));
+}
+
+#[test]
+fn a_draft_saved_with_its_original_in_the_text_keeps_it_withheld() {
+    let mut s = session();
+    let id = in_folder(&s, FolderKind::Sent, "RE: Release checklist");
+    run(&mut s, "mail.resend", json!({"id": id}));
+    assert!(s.compose.as_ref().unwrap().original_in_text);
+    let saved = serde_json::to_value(s.compose.as_ref().unwrap()).unwrap();
+    assert_eq!(saved["originalInText"], json!(true));
+}
+
+#[test]
+fn lines_quoted_with_a_mark_in_any_message_send_nothing() {
+    let mut s = session();
+    run(&mut s, "mail.new", json!({}));
+    write(&mut s, "> their quoted words\nMine.");
+    assert_eq!(to_check(&s), Err(Withheld::QuoteInText), "a new message too");
+
+    let mut s = session();
+    run(&mut s, "mail.new", json!({}));
+    write(&mut s, "Mine.");
+    // After a manual line break, inside the paragraph.
+    run(&mut s, "compose.select", json!({"from": 5}));
+    run(&mut s, "compose.type", json!({"text": "\u{2028}  > theirs"}));
+    assert!(s.compose.as_ref().unwrap().body.text().paragraphs()[0].text().contains('\u{2028}'));
+    assert_eq!(to_check(&s), Err(Withheld::QuoteInText));
+}

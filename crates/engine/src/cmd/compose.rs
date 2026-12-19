@@ -827,6 +827,7 @@ fn respond(s: &mut Session, v: &Value, mode: ComposeMode) -> CmdResult {
         _ => None,
     };
     let body = if quoting && quote.is_none() { quoted(s, &m) } else { String::new() };
+    let original_in_text = !body.is_empty();
     let sig = chosen_signature(s, m.account, &from, None, true);
     // A line to write on, a blank one, then the signature above the original.
     let body = if sig.is_some() { format!("\n{}", body.strip_prefix('\n').unwrap_or(&body)) } else { body };
@@ -851,6 +852,7 @@ fn respond(s: &mut Session, v: &Value, mode: ComposeMode) -> CmdResult {
         references: if mode == ComposeMode::Forward { Vec::new() } else { references },
         // A reply to or forward of an Encrypted message is Encrypted too, unless the owner turns it off (#30 R16).
         encrypt: super::encrypting::was_encrypted(&m).then_some(true),
+        original_in_text,
         ..Default::default()
     };
     if let Some(sig) = &sig {
@@ -1469,6 +1471,13 @@ fn reopened(s: &Session, m: &Message) -> Compose {
             signature
         },
     );
+    // A draft written in HTML opens in rich text, reduced to what can be written here.
+    let body = match rich {
+        Some(rich) => RichBody::new(rich),
+        None => RichBody::from_plain(&m.body.text),
+    };
+    // (An original quoted in the text when it was saved, whatever the message was.)
+    let body_plain = body.plain();
     Compose {
         account: m.account,
         // From the sender address it was from, while the account still has it (#797).
@@ -1478,11 +1487,7 @@ fn reopened(s: &Session, m: &Message) -> Compose {
         bcc: format_list(&m.bcc),
         reply_to: format_list(&m.reply_to),
         subject: m.subject.clone(),
-        // A draft written in HTML opens in rich text, reduced to what can be written here.
-        body: match rich {
-            Some(rich) => RichBody::new(rich),
-            None => RichBody::from_plain(&m.body.text),
-        },
+        body,
         pictures,
         picture_seq,
         signature,
@@ -1501,6 +1506,7 @@ fn reopened(s: &Session, m: &Message) -> Compose {
         in_reply_to: m.in_reply_to.clone(),
         references: m.references.clone(),
         reopened: true,
+        original_in_text: plain_quote_start(&body_plain).is_some(),
         ..Default::default()
     }
 }

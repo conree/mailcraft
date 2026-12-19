@@ -36,6 +36,8 @@ fn a_suggestion_is_one_plain_line() {
     assert_eq!(clean_replacement("two\nlines"), None);
     assert_eq!(clean_replacement("right\u{202E}left"), None);
     assert_eq!(clean_replacement("zero\u{200B}width"), None);
+    assert_eq!(clean_replacement("\u{061C}word"), None, "the Arabic Letter Mark is invisible");
+    assert_eq!(clean_replacement("كلمة").as_deref(), Some("كلمة"), "Arabic itself is welcome");
     assert_eq!(clean_replacement("\u{fffc}"), None);
     assert_eq!(clean_replacement(&"a".repeat(121)), None);
     assert_eq!(clean_replacement(&"a".repeat(120)).map(|s| s.len()), Some(120));

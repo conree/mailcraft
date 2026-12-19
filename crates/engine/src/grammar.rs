@@ -34,8 +34,8 @@ pub struct ToCheck {
 pub enum Withheld {
     /// An original is quoted in the text, as a reply or forward in plain text carries it.
     OriginalInText,
-    /// Edit Original put the original into the text, or a message made again carries lines quoted
-    /// with `>`: the owner's words and someone else's are one text.
+    /// Edit Original put the original into the text, or the text carries lines quoted with `>`:
+    /// the owner's words and someone else's are one text.
     QuoteInText,
     /// Made again from a saved message whose signature isn't marked: where the owner's words end
     /// isn't known.
@@ -63,7 +63,9 @@ pub fn to_check_in(s: &Session, c: &Compose) -> Result<Option<ToCheck>, Withheld
         ComposeMode::New => false,
     };
     let text = c.body.text();
-    if (answers || reopened) && crate::cmd::compose::plain_quote_start(&c.body.plain()).is_some() {
+    // (Marked when the original was written in, so that it stays withheld once its opening line
+    // is deleted.)
+    if c.original_in_text || ((answers || reopened) && crate::cmd::compose::plain_quote_start(&c.body.plain()).is_some()) {
         return Err(Withheld::OriginalInText);
     }
     let paragraphs = text.paragraphs();
@@ -72,7 +74,8 @@ pub fn to_check_in(s: &Session, c: &Compose) -> Result<Option<ToCheck>, Withheld
         None if reopened => return Err(Withheld::SignatureUnmarked),
         None => paragraphs,
     };
-    if reopened && own.iter().any(|p| p.text().trim_start().starts_with('>')) {
+    // A line quoted with `>`, in any message: every line, those after a manual line break too.
+    if own.iter().any(|p| p.text().split(LINE_BREAK).any(|line| line.trim_start().starts_with('>'))) {
         return Err(Withheld::QuoteInText);
     }
     let mut out = String::new();

@@ -285,3 +285,112 @@ fn what_any_host_answers_is_held_to_the_text() {
     let kept: Vec<(usize, usize)> = frame(&mut app, &ctx, 2.0).iter().map(|p| (p.from, p.to)).collect();
     assert_eq!(kept, [(0, 5), (6, 8)]);
 }
+
+#[test]
+fn a_failure_holds_only_for_the_text_it_was_for() {
+    let (mut app, asked) = window();
+    let ctx = egui::Context::default();
+    app.execute("ui.grammar", json!({"local": true})).unwrap();
+    app.execute("mail.new", json!({})).unwrap();
+    // A is checked.
+    app.execute("compose.set", json!({"body": "Thiss is mine."})).unwrap();
+    frame(&mut app, &ctx, 0.0);
+    frame(&mut app, &ctx, QUIET);
+    let (_, answer) = asked.lock().unwrap().remove(0);
+    answer.send(Ok(Found { problems: vec![thiss()], partial: false })).unwrap();
+    assert_eq!(frame(&mut app, &ctx, 2.0), vec![thiss()]);
+    // B fails.
+    app.execute("compose.set", json!({"body": "Thiss is yours."})).unwrap();
+    frame(&mut app, &ctx, 3.0);
+    frame(&mut app, &ctx, 3.0 + QUIET);
+    let (_, answer) = asked.lock().unwrap().remove(0);
+    answer.send(Err(Failure::NoServer)).unwrap();
+    frame(&mut app, &ctx, 4.5);
+    assert_eq!(grammar::note(&app), Some(Note::Failed(Failure::NoServer)));
+    // Back to A (as Undo would): its answer, and nothing said of B's failure.
+    app.execute("compose.set", json!({"body": "Thiss is mine."})).unwrap();
+    assert_eq!(frame(&mut app, &ctx, 5.0), vec![thiss()]);
+    assert_eq!(grammar::note(&app), None);
+    // C is new: B's failure doesn't hold it back for the retry time, only until it rests.
+    app.execute("compose.set", json!({"body": "Thiss is ours."})).unwrap();
+    frame(&mut app, &ctx, 6.0);
+    assert_eq!(grammar::note(&app), None);
+    frame(&mut app, &ctx, 6.0 + QUIET);
+    assert_eq!(asked.lock().unwrap().len(), 1, "asked well before {RETRY} s");
+}
+
+#[test]
+fn a_host_gone_away_while_the_text_changed_holds_nothing_back() {
+    let (mut app, asked) = window();
+    let ctx = egui::Context::default();
+    app.execute("ui.grammar", json!({"local": true})).unwrap();
+    app.execute("mail.new", json!({})).unwrap();
+    app.execute("compose.set", json!({"body": "Thiss is mine."})).unwrap();
+    frame(&mut app, &ctx, 0.0);
+    frame(&mut app, &ctx, QUIET);
+    app.execute("compose.set", json!({"body": "Thiss is yours."})).unwrap();
+    drop(asked.lock().unwrap().remove(0));
+    frame(&mut app, &ctx, 1.5);
+    assert_eq!(grammar::note(&app), None, "the failure was for text that is no more");
+    frame(&mut app, &ctx, 1.5 + QUIET);
+    assert_eq!(asked.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn a_message_never_has_two_checks_out() {
+    let (mut app, asked) = window();
+    let ctx = egui::Context::default();
+    app.execute("ui.grammar", json!({"local": true})).unwrap();
+    app.execute("mail.new", json!({})).unwrap();
+    app.execute("compose.set", json!({"body": "Thiss is mine."})).unwrap();
+    frame(&mut app, &ctx, 0.0);
+    frame(&mut app, &ctx, QUIET);
+    assert_eq!(asked.lock().unwrap().len(), 1);
+    // Emptied while it is out, written again: still waits for the first.
+    app.execute("compose.set", json!({"body": ""})).unwrap();
+    frame(&mut app, &ctx, 2.0);
+    app.execute("compose.set", json!({"body": "Thiss is yours."})).unwrap();
+    frame(&mut app, &ctx, 3.0);
+    frame(&mut app, &ctx, 3.0 + 2.0 * QUIET);
+    assert_eq!(asked.lock().unwrap().len(), 1, "no second check beside the first");
+    // Turned off and on again: still the same one out.
+    app.execute("ui.grammar", json!({"local": false})).unwrap();
+    frame(&mut app, &ctx, 6.0);
+    app.execute("ui.grammar", json!({"local": true})).unwrap();
+    frame(&mut app, &ctx, 7.0);
+    frame(&mut app, &ctx, 7.0 + 2.0 * QUIET);
+    assert_eq!(asked.lock().unwrap().len(), 1);
+    // Its answer comes, for text that is no more: dropped, and the text as it is is asked about.
+    let (_, answer) = asked.lock().unwrap().remove(0);
+    answer.send(Ok(Found { problems: vec![thiss()], partial: false })).unwrap();
+    assert!(frame(&mut app, &ctx, 10.0).is_empty());
+    frame(&mut app, &ctx, 10.0 + QUIET);
+    let (job, _) = asked.lock().unwrap().remove(0);
+    assert!(job.text.starts_with("Thiss is yours."));
+}
+
+#[test]
+fn a_long_note_in_a_narrow_composer_is_given_all_its_lines() {
+    use egui::vec2;
+    let (mut app, _asked) = window();
+    app.execute("ui.grammar", json!({"local": true})).unwrap();
+    let id = app.session.mailbox.messages.values().find(|m| m.subject == "RE: Release checklist").unwrap().id;
+    app.execute("mail.reply", json!({"id": id})).unwrap();
+    let size = vec2(760.0, 600.0);
+    let mut harness = egui_kittest::Harness::builder().with_accessibility_check(false).allow_missing_glyphs().with_size(size).build_ui_state(
+        |ui, app: &mut MailApp| {
+            app.logic(ui.ctx());
+            app.ui(ui);
+        },
+        app,
+    );
+    harness.run_steps(6);
+    assert!(matches!(grammar::note(harness.state()), Some(Note::Paused(_))));
+    let note = harness.state().hit.rect("composeGrammarNote", 0).expect("the note is drawn");
+    let body = harness.state().hit.rect("composeBody", 0);
+    assert!(note.height() > 20.0, "wrapped onto more than one line here: {note:?}");
+    assert!(note.max.y <= size.y, "its last line is in the window: {note:?}");
+    if let Some(body) = body {
+        assert!(body.min.y < note.min.y);
+    }
+}

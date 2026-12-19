@@ -348,8 +348,11 @@ pub(crate) fn show_in(app: &mut MailApp, ui: &mut Ui, window: Option<u64>, keybo
     // The body takes what is left: the owner's text, and under it the original of a reply or
     // forward in HTML, as the reading pane shows it; a line under it when grammar checking has
     // something to say (#954).
-    let note = crate::grammar::note(app).is_some();
-    let room = if note { (ui.available_height() - 22.0).max(40.0) } else { ui.available_height() };
+    let note = crate::grammar::note_galley(app, ui);
+    let room = match &note {
+        Some(galley) => (ui.available_height() - galley.size().y - 6.0).max(40.0),
+        None => ui.available_height(),
+    };
     egui::ScrollArea::vertical().auto_shrink([false, false]).max_height(room).id_salt("compose_body").show(ui, |ui| {
         egui::Frame::NONE.inner_margin(egui::Margin { left: 16, right: 16, top: 10, bottom: 16 }).show(ui, |ui| {
             let below = c.quote || editor::unedited_html_signature(app).is_some();
@@ -381,9 +384,13 @@ pub(crate) fn show_in(app: &mut MailApp, ui: &mut Ui, window: Option<u64>, keybo
             }
         });
     });
-    if note {
+    if let Some(galley) = note {
         ui.add_space(3.0);
-        crate::grammar::show_note(app, ui);
+        ui.horizontal(|ui| {
+            ui.add_space(crate::grammar::NOTE_INDENT);
+            let shown = ui.label(galley);
+            app.hit.add("composeGrammarNote", 0, shown.rect);
+        });
     }
 }
 

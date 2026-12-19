@@ -826,6 +826,11 @@ pub struct Compose {
     /// taken for a new one when MailCraft opens it again.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub reopened: bool,
+    /// A reply or forward wrote its original into the text (a plain-text original quoted in the
+    /// body), or one made again carries it there: no grammar check asks about any of the text,
+    /// also once the original's opening line is deleted (#954). Kept with the message.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub original_in_text: bool,
     /// The account it is sent from.
     pub account: Id,
     /// Which of the account's sender addresses it is from (#797), as the account keeps it; empty

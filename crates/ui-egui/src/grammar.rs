@@ -50,10 +50,42 @@ struct Entry {
     changed_at: f64,
     asked: Option<Asked>,
     found: Option<Checked>,
-    /// The last check failed: why, and when it is asked again.
-    failure: Option<(Failure, f64)>,
+    /// The last check failed: why, when it is asked again, and for which text and language. It
+    /// holds only while the text and language are those: other text is asked about once it rests.
+    failure: Option<Failed>,
     withheld: Option<Withheld>,
     cut: bool,
+}
+
+struct Failed {
+    why: Failure,
+    retry_at: f64,
+    text: String,
+    language: String,
+}
+
+impl Failed {
+    fn of(&self, text: &str, language: &str) -> bool {
+        self.text == text && self.language == language
+    }
+}
+
+impl Entry {
+    /// Nothing shown or remembered of it, but a check still out: it stays this message's until
+    /// its answer comes (and is dropped then, unless it is for the text as it is), so that no
+    /// second check of the same message is ever out beside it.
+    fn forget(&mut self) -> Entry {
+        Entry { asked: self.asked.take(), ..Default::default() }
+    }
+}
+
+impl Grammar {
+    /// [`Entry::forget`] for every message.
+    fn forget(&mut self) {
+        for entry in self.entries.values_mut() {
+            *entry = entry.forget();
+        }
+    }
 }
 
 struct Asked {
@@ -116,26 +148,53 @@ pub(crate) fn tick(app: &mut MailApp, ctx: &Context) -> Vec<Problem> {
 fn take_in(app: &mut MailApp, ctx: &Context) -> Vec<Problem> {
     let Some(id) = app.session.compose_id() else { return Vec::new() };
     if !on(app) {
-        app.grammar.entries.clear();
+        app.grammar.forget();
         return Vec::new();
     }
     let open: Vec<u64> = app.session.all_composing().map(|c| c.id).collect();
     app.grammar.entries.retain(|kept, _| open.contains(kept));
     if app.grammar.entries.len() >= MAX_KEPT && !app.grammar.entries.contains_key(&id) {
-        app.grammar.entries.clear();
+        // (Only for messages that have nothing out: one with a check out keeps it.)
+        app.grammar.entries.retain(|_, e| e.asked.is_some());
     }
     let now = ctx.input(|i| i.time);
     let language = language(app, ctx);
     let wanted = owned::to_check(&app.session);
     let entry = app.grammar.entries.entry(id).or_default();
+    // The answer to a check that is out, taken only for the text and language it was asked about
+    // as they are now: a late one is dropped, success or failure alike.
+    let now_asked = wanted.as_ref().ok().and_then(Option::as_ref).map(|tc| (tc.text.as_str(), language.as_str()));
+    if let Some(asked) = &entry.asked {
+        let current = now_asked == Some((asked.text.as_str(), asked.language.as_str()));
+        let answer = match asked.answer.try_recv() {
+            Ok(answer) => Some(answer),
+            Err(TryRecvError::Empty) => None,
+            // A host that went away: as no server.
+            Err(TryRecvError::Disconnected) => Some(Err(Failure::NoServer)),
+        };
+        if let Some(answer) = answer {
+            if current {
+                match answer {
+                    Ok(found) => {
+                        let found = in_order(found, asked.text.chars().count());
+                        entry.found = Some(Checked { text: asked.text.clone(), language: asked.language.clone(), found });
+                        entry.failure = None;
+                    }
+                    Err(why) => {
+                        entry.failure = Some(Failed { why, retry_at: now + RETRY, text: asked.text.clone(), language: asked.language.clone() });
+                    }
+                }
+            }
+            entry.asked = None;
+        }
+    }
     let tc = match wanted {
         Err(why) => {
-            // (An answer still out is dropped when it comes: nothing of this text is shown.)
-            *entry = Entry { withheld: Some(why), ..Default::default() };
+            *entry = Entry { withheld: Some(why), ..entry.forget() };
             return Vec::new();
         }
         Ok(None) => {
-            *entry = Entry::default();
+            *entry = entry.forget();
             return Vec::new();
         }
         Ok(Some(tc)) => tc,
@@ -146,35 +205,13 @@ fn take_in(app: &mut MailApp, ctx: &Context) -> Vec<Problem> {
         entry.seen = Some((tc.text.clone(), language.clone()));
         entry.changed_at = now;
     }
-    if let Some(asked) = &entry.asked {
-        match asked.answer.try_recv() {
-            Ok(answer) => {
-                // Taken only for the text and language it was asked about: a late one is dropped.
-                if asked.text == tc.text && asked.language == language {
-                    match answer {
-                        Ok(found) => {
-                            let found = in_order(found, asked.text.chars().count());
-                            entry.found = Some(Checked { text: asked.text.clone(), language: asked.language.clone(), found });
-                            entry.failure = None;
-                        }
-                        Err(why) => entry.failure = Some((why, now + RETRY)),
-                    }
-                }
-                entry.asked = None;
-            }
-            Err(TryRecvError::Empty) => {}
-            Err(TryRecvError::Disconnected) => {
-                entry.asked = None;
-                entry.failure = Some((Failure::NoServer, now + RETRY));
-            }
-        }
-    }
     let current = entry.found.as_ref().filter(|c| c.text == tc.text && c.language == language);
     if let Some(checked) = current {
         return checked.found.problems.clone();
     }
     if entry.asked.is_none() {
-        let at = (entry.changed_at + QUIET).max(entry.failure.map_or(0.0, |(_, at)| at));
+        let retry_at = entry.failure.as_ref().filter(|f| f.of(&tc.text, &language)).map_or(0.0, |f| f.retry_at);
+        let at = (entry.changed_at + QUIET).max(retry_at);
         if now >= at {
             if let Some(host) = app.services.grammar.as_ref() {
                 let answer = host(GrammarJob { text: tc.text.clone(), language: language.clone() });
@@ -213,8 +250,12 @@ pub(crate) fn note(app: &MailApp) -> Option<Note> {
     if let Some(why) = entry.withheld {
         return Some(Note::Paused(why));
     }
-    if let Some((why, _)) = entry.failure {
-        return Some(Note::Failed(why));
+    // (Said only of the text it was for: other text hasn't failed yet.)
+    if let Some(failed) = &entry.failure
+        && entry.seen.as_ref().is_some_and(|(text, language)| failed.of(text, language))
+        && entry.found.as_ref().is_none_or(|found| !(found.text == failed.text && found.language == failed.language))
+    {
+        return Some(Note::Failed(failed.why));
     }
     entry.cut.then_some(Note::Cut)
 }
@@ -240,15 +281,19 @@ pub(crate) fn note_text(note: Note) -> String {
     }
 }
 
-/// The line under the message being written, when there is something to say.
-pub(crate) fn show_note(app: &MailApp, ui: &mut Ui) {
-    let Some(note) = note(app) else { return };
+/// The line under the message being written, laid out for the width it has, when there is
+/// something to say: measured before the body takes its room, so that a note wrapped onto several
+/// lines in a narrow window is given all of their height.
+pub(crate) fn note_galley(app: &MailApp, ui: &Ui) -> Option<std::sync::Arc<egui::Galley>> {
+    let note = note(app)?;
     let t = crate::theme::Tokens::get(ui.ctx());
-    ui.horizontal_wrapped(|ui| {
-        ui.add_space(16.0);
-        ui.label(egui::RichText::new(note_text(note)).size(11.0).color(t.text_dim));
-    });
+    let text = egui::WidgetText::from(egui::RichText::new(note_text(note)).size(11.0).color(t.text_dim));
+    let width = (ui.available_width() - 2.0 * NOTE_INDENT).max(40.0);
+    Some(text.into_galley(ui, Some(egui::TextWrapMode::Wrap), width, egui::TextStyle::Body))
 }
+
+/// How far the note stands in from each side, as the body's text does.
+pub(crate) const NOTE_INDENT: f32 = 16.0;
 
 /// The problem at character `at` of the body, among `problems` (those [`tick`] gave this frame).
 pub(crate) fn menu_at(app: &MailApp, problems: &[Problem], at: usize) -> Option<Menu> {
@@ -313,7 +358,7 @@ pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<V
         Some(Value::Bool(on)) => {
             app.ui.grammar_local = *on;
             if !*on {
-                app.grammar.entries.clear();
+                app.grammar.forget();
             }
             Ok(state(app))
         }

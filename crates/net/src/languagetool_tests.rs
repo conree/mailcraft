@@ -230,3 +230,26 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn the_answer_has_one_deadline_however_it_drips_in() {
+    // The head comes inside the time allowed and the body after it, while each read on its own
+    // would still be within the time allowed: not taken.
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let server = thread::spawn(move || {
+        let Ok((mut stream, _)) = listener.accept() else { return };
+        let mut chunk = [0u8; 4096];
+        let _ = stream.read(&mut chunk);
+        let body = r#"{"matches":[]}"#;
+        thread::sleep(Duration::from_millis(300));
+        let _ = stream.write_all(format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).as_bytes());
+        thread::sleep(Duration::from_millis(400));
+        let _ = stream.write_all(body.as_bytes());
+        thread::sleep(Duration::from_millis(200));
+    });
+    let started = std::time::Instant::now();
+    assert_eq!(check_within(port, &job("Hello"), Duration::from_millis(500)), Err(Failure::TooSlow));
+    assert!(started.elapsed() < Duration::from_millis(680), "{:?}", started.elapsed());
+    let _ = server.join();
+}

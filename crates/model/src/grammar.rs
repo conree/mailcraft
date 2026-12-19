@@ -92,9 +92,10 @@ pub fn clean_replacement(text: &str) -> Option<String> {
 }
 
 /// Characters that change how text around them reads without being seen: bidirectional
-/// controls, zero-width marks, the line and paragraph separators.
+/// controls (the Arabic Letter Mark among them), zero-width marks, the line and paragraph
+/// separators.
 fn hidden(c: char) -> bool {
-    matches!(c, '\u{200B}'..='\u{200F}' | '\u{2028}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}')
+    matches!(c, '\u{061C}' | '\u{200B}'..='\u{200F}' | '\u{2028}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}')
 }
 
 /// The language LanguageTool is told, from a spelling language tag: `en_GB` and `en-GB` are both

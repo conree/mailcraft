@@ -16,9 +16,9 @@
 //!   inside a character widened to the whole of it, and one past the end dropped. Matches,
 //!   suggestions and every piece of text are capped (`mailcraft_model::grammar`).
 
-use std::io::Write;
+use std::io::{ErrorKind, Read, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpStream};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use mailcraft_model::grammar::{
     Failure, Found, GrammarJob, MAX_MESSAGE_CHARS, MAX_PROBLEMS, MAX_REPLACEMENTS, MAX_RULE_BYTES, Problem, clean_replacement, shown_text,
@@ -60,19 +60,22 @@ pub(crate) fn check_within(port: u16, job: &GrammarJob, patience: Duration) -> R
         return Err(Failure::Unreadable);
     }
     let address = SocketAddr::from((Ipv4Addr::LOCALHOST, port));
-    let mut stream = TcpStream::connect_timeout(&address, CONNECT_PATIENCE).map_err(|_| Failure::NoServer)?;
-    // (A socket that won't take its timeouts is not waited on without them.)
-    stream.set_read_timeout(Some(patience)).map_err(|_| Failure::NoServer)?;
-    stream.set_write_timeout(Some(patience)).map_err(|_| Failure::NoServer)?;
+    let stream = TcpStream::connect_timeout(&address, CONNECT_PATIENCE).map_err(|_| Failure::NoServer)?;
     let _ = stream.set_nodelay(true);
+    // One deadline for the request and the whole answer: each read and write waits only what is
+    // left of it, so an answer that drips in can't take longer than `patience` together.
+    let mut stream = Deadline { stream, until: Instant::now() + patience };
     let url = Url { host: Ipv4Addr::LOCALHOST.to_string(), port, secure: false, path: "/v2/check".into() };
     let body = http::form(&[("text", job.text.as_str()), ("language", job.language.as_str())]);
     let headers = [("Content-Type", "application/x-www-form-urlencoded"), ("Accept", "application/json")];
     let request = Request { method: "POST", headers: &headers, body: Some(body.as_bytes()), patience, max_body: MAX_ANSWER };
     let answer = http::exchange(&mut stream, &url, &request, false);
-    let _ = stream.flush();
-    let _ = stream.shutdown(std::net::Shutdown::Both);
+    let _ = stream.stream.shutdown(std::net::Shutdown::Both);
     let (reply, _) = answer.map_err(|e| failure(&e))?;
+    // (Whole only if it came in its time: the last read may have ended at the deadline.)
+    if Instant::now() > stream.until {
+        return Err(Failure::TooSlow);
+    }
     // Only what was checked, never what: the text is the owner's.
     log::debug!("LanguageTool answered {} ({} bytes)", reply.status, reply.body.len());
     match reply.status {
@@ -180,5 +183,39 @@ impl Units {
         let first = self.starts.partition_point(|start| *start <= from).checked_sub(1)?;
         let last = self.starts.partition_point(|start| *start < to);
         (last > first).then_some((first, last))
+    }
+}
+
+/// A connection whose every read and write waits no longer than what is left until `until`; past
+/// it, each says it timed out (which the HTTP reader calls too slow).
+struct Deadline {
+    stream: TcpStream,
+    until: Instant,
+}
+
+impl Deadline {
+    fn left(&self) -> std::io::Result<Duration> {
+        let left = self.until.saturating_duration_since(Instant::now());
+        if left.is_zero() { Err(std::io::Error::from(ErrorKind::TimedOut)) } else { Ok(left) }
+    }
+}
+
+impl Read for Deadline {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let left = self.left()?;
+        self.stream.set_read_timeout(Some(left))?;
+        self.stream.read(buf)
+    }
+}
+
+impl Write for Deadline {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        let left = self.left()?;
+        self.stream.set_write_timeout(Some(left))?;
+        self.stream.write(buf)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.stream.flush()
     }
 }
